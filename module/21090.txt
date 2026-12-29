@@ -1,0 +1,35 @@
+format=1
+fassung=7
+name=F.E.A.R.
+steam=21090
+exe=FEAR.exe
+behoben.de=FPS-Einbruch nach ein paar Minuten durch Geräte, die gar keine Controller sind
+behoben.en=FPS drops after a few minutes caused by devices that aren't controllers
+behoben.de=Windows-Taste gesperrt
+behoben.en=Windows key blocked
+behoben.de=Speichern dauert Sekunden
+behoben.en=Saving takes seconds
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Tasten bleiben nach dem Wechsel von EchoPatch erhalten
+neu.en=Key bindings survive switching back from EchoPatch
+neu.de=Auf 60 FPS begrenzt, weil darüber die Physik spinnt
+neu.en=Limited to 60 FPS, because physics break above that
+hinweis.de=EchoPatch bietet das bessere Spielerlebnis
+hinweis.de=UI-Größe passt sich erst nach einem Neustart an die Auflösung an
+hinweis.en=EchoPatch offers the better experience
+hinweis.en=UI size only adapts to the resolution after a restart
+
+[schalter ANZEIGEN]
+text.de=Größere UI
+text.en=Bigger UI
+zusatz.de=für FullHD und mehr empfohlen
+zusatz.en=recommended for Full HD and up
+hilfe.de=Schrift und Anzeigen beim Spielen werden größer. Nach einem Wechsel der Auflösung das Spiel neu starten.
+hilfe.en=Text and HUD get bigger while playing. Restart the game after changing the resolution.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

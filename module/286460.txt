@@ -1,0 +1,9 @@
+format=1
+fassung=1
+name=Black Mirror II
+steam=286460
+exe=BlackMirror2.exe
+behoben.de=Spiel startet nicht
+behoben.en=Game doesn't start
+neu.de=Bleibt minimiert in OBS
+neu.en=Stays visible in OBS while minimized

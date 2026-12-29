@@ -1,0 +1,50 @@
+format=1
+fassung=6
+name=Hitman 2: Silent Assassin
+steam=6850
+exe=hitman2.exe
+datei=Hitman2.ini
+behoben.de=Breite Auflösungen werden zu 4:3
+behoben.en=Wide resolutions turn into 4:3
+behoben.de=Spiel startet nicht über 1600 Pixel Breite
+behoben.en=Game doesn't start above 1600 pixels wide
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Zeiger im Menü genau unter der Maus
+neu.en=Menu cursor sits exactly under the mouse
+
+[schalter BREITBILD]
+text.de=Breitbild
+text.en=Widescreen
+hilfe.de=Nimmt die Auflösung von deinem Bildschirm. Menüs und Schrift werden dabei kleiner.
+hilfe.en=Uses the resolution of your screen. Menus and text get smaller.
+
+[schalter BREMSE]
+text.de=Über 60 FPS
+text.en=Over 60 fps
+zusatz.de=kann Nebenwirkungen haben
+zusatz.en=can have side effects
+hilfe.de=So viele FPS, wie dein Bildschirm zeigt. Sonst sind es höchstens 60.
+hilfe.en=As many FPS as your screen can show. Otherwise it's 60 at most.
+
+[schalter ANZEIGEN]
+text.de=Größere UI
+text.en=Bigger UI
+zusatz.de=für FullHD und mehr empfohlen
+zusatz.en=recommended for Full HD and up
+hilfe.de=Menüs, Schrift und Anzeigen werden größer, das Bild bleibt scharf.
+hilfe.en=Menus, text and HUD get bigger, the picture stays sharp.
+
+[schalter CONTROLLER]
+text.de=Controller
+text.en=Controller
+zusatz.de=belegt wie auf der PS2
+zusatz.en=same layout as on the PS2
+hilfe.de=Maus und Tastatur gehen weiter.
+hilfe.en=Mouse and keyboard keep working.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Das Spiel fängt gleich im Hauptmenü an.
+hilfe.en=The game starts right in the main menu.

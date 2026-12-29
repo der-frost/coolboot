@@ -1,0 +1,17 @@
+format=1
+fassung=2
+name=Dark Sector
+steam=29900
+exe=DS.exe
+behoben.de=Schwarzes Bild mit VPN
+behoben.en=Black screen with a VPN
+behoben.de=Schwarzes Bild über 2048 Pixel
+behoben.en=Black screen above 2048 pixels
+behoben.de=Gequetschtes Breitbild
+behoben.en=Squashed widescreen
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

@@ -1,0 +1,22 @@
+format=1
+fassung=4
+name=Risen 2: Dark Waters
+steam=40390
+exe=risen2.exe
+datei=..\data\ini\ConfigDefault.xml
+behoben.de=Maus hoch und runter langsamer als zur Seite
+behoben.en=Mouse slower up and down than sideways
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+
+[schalter BREMSE]
+text.de=Controller-Fix
+text.en=Controller fix
+hilfe.de=Springt das Steuerkreuz im Menü zwei Zeilen weiter, schalt es ein. Begrenzt das Spiel auf 240 FPS.
+hilfe.en=Turn this on if the D-pad skips a line in menus. Limits the game to 240 FPS.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

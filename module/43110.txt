@@ -1,0 +1,13 @@
+format=1
+fassung=1
+name=Metro 2033
+steam=43110
+exe=metro2033.exe
+behoben.de=Alt+Tab geht nicht
+behoben.en=Alt+Tab doesn't work
+behoben.de=Maus hoch und runter langsamer als zur Seite
+behoben.en=Mouse slower up and down than sideways
+behoben.de=Gestauchtes Bild außer in 16:9
+behoben.en=Squashed picture outside 16:9
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus

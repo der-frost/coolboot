@@ -1,0 +1,30 @@
+format=1
+fassung=4
+name=Mafia
+steam=40990
+exe=Game.exe
+datei=LS3DF.dll
+hinweis.de=Beim ersten Start kommt ein Fenster mit Einstellungen: Auflösung wählen und speichern.
+hinweis.en=The first launch opens a settings window: choose a resolution and save.
+behoben.de=Breitbild schneidet das Bild oben und unten ab
+behoben.en=Widescreen cuts off the top and bottom of the picture
+behoben.de=Anzeigen, Karte und Menüs sind bei Breitbild in die Breite gezogen
+behoben.en=HUD, map and menus are stretched in widescreen
+behoben.de=Filme sind bei Breitbild verzerrt oder liegen am Rand
+behoben.en=Videos are stretched or off to the side in widescreen
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Im Spiel ist Vollbild immer an, damit Alt+Tab geht. Fenster oder Vollbild-Fenster wählst du hier in coolboot.
+neu.en=Fullscreen is always on in the game so that Alt+Tab works. You choose window or fullscreen window here in coolboot.
+
+[schalter SICHTWEITE]
+text.de=Größere Sichtweite
+text.en=Longer view distance
+hilfe.de=Häuser und Straßen tauchen später im Nebel ab. Kann in der Stadt FPS kosten.
+hilfe.en=Buildings and streets fade into fog further away. May cost FPS in the city.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

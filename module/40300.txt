@@ -1,0 +1,19 @@
+format=1
+fassung=2
+name=Risen
+steam=40300
+exe=Risen.exe
+behoben.de=Lautstärke steht auf 12 %
+behoben.en=Volume is set to 12%
+behoben.de=Absturz beim Start (nur Fassung "original")
+behoben.en=Crash at startup ("original" version only)
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Bleibt minimiert in der Fensteraufnahme
+neu.en=Stays in window capture while minimized
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

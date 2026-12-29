@@ -1,0 +1,17 @@
+format=1
+fassung=3
+name=Hitman: Absolution
+steam=203140
+exe=HMA.exe
+behoben.de=Lange Wartezeit beim Start
+behoben.en=Long wait at startup
+behoben.de=Taskleiste liegt über dem Bild
+behoben.en=Taskbar covers the picture
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+
+[schalter INTRO]
+text.de=Intro und Launcher überspringen
+text.en=Skip intro and launcher
+hilfe.de=Der Launcher und der Vorspann entfallen.
+hilfe.en=Skips the launcher and the opening videos.

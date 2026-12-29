@@ -1,0 +1,9 @@
+format=1
+fassung=1
+name=LEGO The Hobbit
+steam=285160
+exe=LEGOHobbit.exe
+behoben.de=Gestauchtes Bild nach Auflösungswechsel
+behoben.en=Squashed picture after changing the resolution
+behoben.de=Hänger von 10 bis 20 Sekunden
+behoben.en=Freezes for 10 to 20 seconds

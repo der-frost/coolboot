@@ -1,0 +1,20 @@
+format=1
+fassung=4
+name=Dark Messiah of Might and Magic
+steam=2100
+exe=mm.exe
+datei=mm\gameinfo.txt
+behoben.de=Absturz beim Laden
+behoben.en=Crash while loading
+
+[schalter BREMSE]
+text.de=Ruckelt? 60 FPS
+text.en=Stutters? 60 fps
+hilfe.de=Begrenzt das Spiel auf 60 FPS, darüber ruckelt es manchmal. Läuft es gut, lass es aus.
+hilfe.en=Limits the game to 60 FPS, above that it sometimes stutters. If it runs fine, leave it off.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

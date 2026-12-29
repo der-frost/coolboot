@@ -1,0 +1,38 @@
+format=1
+fassung=8
+name=Hitman: Blood Money
+steam=6860
+exe=HitmanBloodMoney.exe
+datei=HitmanBloodMoney.ini
+hinweis.de=Mit V-Sync kann das Spiel ruckeln. V-Sync im Spiel ausschalten behebt das.
+hinweis.en=The game can stutter with V-Sync on. Turning V-Sync off in-game fixes it.
+behoben.de=1440p und 4K fehlen im Menü
+behoben.en=1440p and 4K missing in the menu
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Zeiger im Menü genau unter der Maus
+neu.en=Menu cursor sits exactly under the mouse
+neu.de=Auf 60 FPS begrenzt, weil darüber Würfe falsch fliegen
+neu.en=Limited to 60 FPS, because throws go wrong above that
+
+[schalter ANZEIGEN]
+text.de=Größere UI
+text.en=Bigger UI
+zusatz.de=für FullHD und mehr empfohlen
+zusatz.en=recommended for Full HD and up
+hilfe.de=Menüs, Schrift und Anzeigen werden größer, das Bild bleibt scharf.
+hilfe.en=Menus, text and HUD get bigger, the picture stays sharp.
+
+[schalter CONTROLLER]
+text.de=Controller
+text.en=Controller
+zusatz.de=belegt wie auf der Xbox 360
+zusatz.en=same layout as on the Xbox 360
+hilfe.de=Maus und Tastatur gehen weiter.
+hilfe.en=Mouse and keyboard keep working.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Das Spiel fängt gleich im Hauptmenü an.
+hilfe.en=The game starts right in the main menu.

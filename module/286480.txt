@@ -1,0 +1,7 @@
+format=1
+fassung=1
+name=Black Mirror III
+steam=286480
+exe=BlackMirrorIII.exe
+neu.de=Bleibt minimiert in OBS
+neu.en=Stays visible in OBS while minimized

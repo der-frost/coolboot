@@ -1,0 +1,61 @@
+format=1
+fassung=5
+name=Hitman: Contracts
+steam=247430
+exe=HitmanContracts.exe
+behoben.de=Regen und Rauch im Hauptmenü stehen still
+behoben.en=Rain and smoke in the main menu stand still
+behoben.de=Zaun vor der Anstalt ist von hinten unsichtbar
+behoben.en=Fence outside the asylum is invisible from behind
+behoben.de=Fadenkreuz verschwindet hinter Objekten
+behoben.en=Crosshair disappears behind objects
+behoben.de=Zu schmales Leuchten bei hohen Auflösungen
+behoben.en=Glow too narrow at high resolutions
+behoben.de=Regen in Häusern
+behoben.en=Rain indoors
+behoben.de=Doppelte, harte Schatten
+behoben.en=Doubled, hard shadows
+behoben.de=Unscharfe Texturen in der Ferne
+behoben.en=Blurry textures in the distance
+behoben.de=Regentropfen falsch herum
+behoben.en=Raindrops upside down
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Zeiger im Menü genau unter der Maus
+neu.en=Menu cursor sits exactly under the mouse
+
+[schalter BREITBILD]
+text.de=Breitbild
+text.en=Widescreen
+zusatz.de=Manches kann etwas verzerrt sein
+zusatz.en=Some things might be slightly distorted
+hilfe.de=Zeigt links und rechts mehr. Kann im Spiel Nebenwirkungen haben. Aus ist das Original in 4:3.
+hilfe.en=Shows more on the left and right. Can have side effects in the game. Off is the original in 4:3.
+
+[schalter BREMSE]
+text.de=Über 60 FPS
+text.en=Over 60 fps
+hilfe.de=So viele FPS, wie dein Bildschirm zeigt. Sonst sind es höchstens 60.
+hilfe.en=As many FPS as your screen can show. Otherwise it's 60 at most.
+
+[schalter ANZEIGEN]
+text.de=Größere UI
+text.en=Bigger UI
+zusatz.de=für FullHD und mehr empfohlen
+zusatz.en=recommended for Full HD and up
+hilfe.de=Menüs, Schrift und Anzeigen werden größer, das Bild bleibt scharf.
+hilfe.en=Menus, text and HUD get bigger, the picture stays sharp.
+
+[schalter CONTROLLER]
+text.de=Controller
+text.en=Controller
+zusatz.de=belegt wie auf der PS2
+zusatz.en=same layout as on the PS2
+hilfe.de=Maus und Tastatur gehen weiter.
+hilfe.en=Mouse and keyboard keep working.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Das Spiel fängt gleich im Hauptmenü an.
+hilfe.en=The game starts right in the main menu.

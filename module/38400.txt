@@ -1,0 +1,9 @@
+format=1
+fassung=1
+name=Fallout
+steam=38400
+exe=falloutwHR.exe
+behoben.de=Spiel startet nicht
+behoben.en=Game doesn't start
+neu.de=Zeiger bleibt stehen, wenn die Maus das Bild verlässt
+neu.en=Cursor stays put when the mouse leaves the picture

@@ -1,0 +1,26 @@
+format=1
+fassung=1
+name=Syberia 2
+steam=46510
+exe=Game.exe
+datei=Dlls\Syberia2.dll
+hinweis.de=Bleibt das Bild nach der Szene mit der Leiter schwarz: Esc drücken oder einen älteren Spielstand laden.
+hinweis.en=If the screen stays black after the ladder scene: press Esc or load an older save.
+behoben.de=Alt+Tab macht Bilder und Texturen kaputt
+behoben.en=Alt+Tab breaks images and textures
+behoben.de=Filme laufen auf Englisch, auch wenn das Spiel eine andere Sprache hat
+behoben.en=Videos play in English even if the game is set to another language
+neu.de=Auf 60 FPS begrenzt, weil darüber Ton und Mund auseinanderlaufen
+neu.en=Limited to 60 FPS, because voices and lips drift apart above that
+
+[schalter KANTEN]
+text.de=Kantenglättung
+text.en=Antialiasing
+hilfe.de=Die Kanten der Figuren werden glatter.
+hilfe.en=The edges of the characters get smoother.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Bilder und Filme beim Start fallen weg.
+hilfe.en=The images and videos at startup are skipped.

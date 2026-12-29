@@ -1,0 +1,15 @@
+format=1
+fassung=2
+name=Risen 3: Titan Lords
+steam=249230
+exe=Risen3.exe
+behoben.de=Nur 35 statt 60 FPS
+behoben.en=Only 35 instead of 60 FPS
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

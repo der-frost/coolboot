@@ -1,0 +1,12 @@
+format=1
+fassung=1
+name=Black Mirror
+steam=292930
+exe=agds.exe
+datei=agds.cfg
+behoben.de=Spiel startet nicht
+behoben.en=Game doesn't start
+behoben.de=Lila Filme
+behoben.en=Purple videos
+neu.de=Bleibt minimiert in OBS
+neu.en=Stays visible in OBS while minimized

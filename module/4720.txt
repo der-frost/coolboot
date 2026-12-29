@@ -1,0 +1,15 @@
+format=1
+fassung=2
+name=Condemned: Criminal Origins
+steam=4720
+exe=Condemned.exe
+behoben.de=Alt+Tab geht nicht
+behoben.en=Alt+Tab doesn't work
+behoben.de=Spiel liegt über allen Fenstern
+behoben.en=Game stays on top of all windows
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

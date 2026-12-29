@@ -1,0 +1,34 @@
+format=1
+fassung=6
+name=Hitman: Codename 47
+steam=6900
+exe=Hitman.exe
+datei=RenderD3D.dll
+neu.de=Maus beim Spielen im Bild, in Menüs frei
+neu.en=Mouse stays in the picture while playing, free in menus
+neu.de=Zeiger im Menü genau unter der Maus
+neu.en=Menu cursor sits exactly under the mouse
+neu.de=Auf 60 FPS begrenzt, weil darüber Waffen schweben können
+neu.en=Limited to 60 FPS, because weapons can float above that
+
+[schalter BREITBILD]
+text.de=Breitbild
+text.en=Widescreen
+zusatz.de=Richtet sich von selbst nach deinem Bildschirm, im Spiel musst du nichts umstellen.
+zusatz.en=Adapts to your screen by itself, nothing to change in the game.
+hilfe.de=Du siehst links und rechts mehr.
+hilfe.en=You see more on the left and right.
+
+[schalter ANZEIGEN]
+text.de=Größere UI
+text.en=Bigger UI
+zusatz.de=für FullHD und mehr empfohlen
+zusatz.en=recommended for Full HD and up
+hilfe.de=Menüs, Schrift und Anzeigen werden größer, das Bild bleibt scharf.
+hilfe.en=Menus, text and HUD get bigger, the picture stays sharp.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Das Spiel fängt gleich im Hauptmenü an.
+hilfe.en=The game starts right in the main menu.

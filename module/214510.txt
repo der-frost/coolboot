@@ -1,0 +1,11 @@
+format=1
+fassung=1
+name=LEGO The Lord of the Rings
+steam=214510
+exe=LEGOLOTR.exe
+behoben.de=Alt+Tab geht nicht
+behoben.en=Alt+Tab doesn't work
+behoben.de=Maus wird festgehalten
+behoben.en=Mouse is trapped
+behoben.de=Hänger von 10 bis 20 Sekunden
+behoben.en=Freezes for 10 to 20 seconds
