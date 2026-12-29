@@ -217,7 +217,7 @@ namespace DxwndAlternative
                 if (Meldungsfenster.WunschZeigen(this, Sprache.T("Dieses Spiel wird noch nicht unterstützt. Es wurde nichts verändert.", "This game isn't supported yet. Nothing was changed."))) ImBrowser(Rueckmeldung.Adresse(spiel.Exe, Meldeart.Wunsch));
                 return false;
             }
-            if (!Aendern(spiel.Exe, modus == Modus.Keiner ? Modus.Fenster : modus)) return false;
+            if (!Aendern(spiel.Exe, modus == Modus.Keiner ? Kern.AbWerk : modus)) return false;
 
             liste.Dazu(spiel);
             string nummer = EchoPatch.Nummer(spiel.Exe) ?? Steam.NummerZu(spiel.Exe);
@@ -476,7 +476,7 @@ namespace DxwndAlternative
                 for (int i = 0; i < teile.Count; i++)
                 {
                     if (!File.Exists(teile[i].Exe)) continue;
-                    Modus modus = vorher[i] == Modus.Keiner ? Modus.Fenster : vorher[i];
+                    Modus modus = vorher[i] == Modus.Keiner ? Kern.AbWerk : vorher[i];
                     alle &= Aendern(teile[i].Exe, modus, intro[i] ? Vorspann.Schalter : null, intro[i]);
                     if (ui[i]) alle &= Aendern(teile[i].Exe, modus, zweiter, true);
                 }

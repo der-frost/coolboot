@@ -937,6 +937,8 @@ namespace DxwndAlternative
 
         public const string CncDll = "dxwnd_cnc.dll";
 
+        public const Modus AbWerk = Modus.Vollbild;
+
         public const string D3d8Dll = "d3d8.dll";
 
         static readonly string[] Begleiter = { CncDll, D3d8Dll, Direct3D7.Dll };
@@ -1002,7 +1004,7 @@ namespace DxwndAlternative
             }
             string name = EingerichtetFuer(ordner) ?? Path.GetFileName(pfad);
             bool neben = EchoPatch.Neben(ordner);
-            if (neben && modus == Modus.Ohne) modus = EchoPatch.Vorher(Path.Combine(ordner, name)) == Modus.Vollbild ? Modus.Vollbild : Modus.Fenster;
+            if (neben && modus == Modus.Ohne) modus = EchoPatch.Vorher(Path.Combine(ordner, name)) == Modus.Fenster ? Modus.Fenster : AbWerk;
             if (!neben && EchoPatch.Eingebaut(ordner) != null)
             {
                 string rest;

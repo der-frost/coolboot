@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("coolboot")]
 [assembly: AssemblyDescription("Alte Vollbildspiele im Fenster")]
-[assembly: AssemblyVersion("0.16.3.0")]
+[assembly: AssemblyVersion("0.16.4.0")]
 
 namespace DxwndAlternative
 {

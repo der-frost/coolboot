@@ -903,7 +903,8 @@ namespace DxwndAlternative
             }
             bool eigene = neben && zeigtPatch;
             Modus gewaehlt = gepatcht && (!eigene || modus == Modus.Ohne) ? EchoPatch.Vorher(spiel.Exe) : modus;
-            alsFenster.Checked = gewaehlt == Modus.Fenster || (gepatcht && gewaehlt == Modus.Keiner);
+            if (gepatcht && gewaehlt == Modus.Keiner) gewaehlt = Kern.AbWerk;
+            alsFenster.Checked = gewaehlt == Modus.Fenster;
             alsVollbild.Checked = gewaehlt == Modus.Vollbild;
             alsFenster.Enabled = alsVollbild.Enabled = !gepatcht || (eigene && !fenster.Laedt);
             original.Checked = !zeigtPatch;
