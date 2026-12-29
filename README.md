@@ -90,6 +90,7 @@ Deins fehlt? [Hier wünschen](https://github.com/der-frost/coolboot/issues/new)
 
 ## Hinweise
 
+- Windows warnt beim ersten Start, weil coolboot nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 - Jedes Spiel wird einzeln getestet und eingepflegt, deswegen ist die Liste noch überschaubar.
 - Nicht bei Spielen mit Anti-Cheat benutzen, Bann-Gefahr.
 - Nur auf Windows 11 getestet.
@@ -206,6 +207,7 @@ Yours is missing? [Request it here](https://github.com/der-frost/coolboot/issues
 
 ## Notes
 
+- Windows warns you on first start because coolboot isn't signed: "More info", then "Run anyway".
 - Every game is tested and added one by one, so the list is still short.
 - Don't use it with games that have anti-cheat, you could get banned.
 - Only tested on Windows 11.
