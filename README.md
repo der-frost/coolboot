@@ -5,7 +5,7 @@
 **Alte Vollbildspiele im Fenster oder Vollbild-Fenster spielen, ohne Stress.**
 OBS-Aufnahme geht auch ohne Probleme.
 
-[Unterstützte Spiele](#welche-spiele-werden-unterstützt) · [English](#english)
+**[Download](https://github.com/der-frost/coolboot/releases/latest)** · [Unterstützte Spiele](#welche-spiele-werden-unterstützt) · [English](#english)
 
 <img src="bilder/fenster_de.png" width="942" alt="coolboot mit Spielen">
 
@@ -86,7 +86,7 @@ Fensteraufnahme und Spielaufnahme sind die Quellen in OBS.
 <tr><td>Warhammer 40,000: Space Marine</td><td align="center">✅</td><td align="center">❔</td><td align="center">❌</td><td align="center">✅</td></tr>
 </table>
 
-Deins fehlt? [Hier wünschen](../../issues/new)
+Deins fehlt? [Hier wünschen](https://github.com/der-frost/coolboot/issues/new)
 
 ## Hinweise
 
@@ -118,7 +118,7 @@ Das Ergebnis liegt in `release`.
 
 # English
 
-[Supported games](#which-games-are-supported)
+**[Download](https://github.com/der-frost/coolboot/releases/latest)** · [Supported games](#which-games-are-supported)
 
 **Play old fullscreen games in a window or windowed-fullscreen, hassle-free.**
 OBS capture works without issues, too.
@@ -202,7 +202,7 @@ Window Capture and Game Capture are the sources in OBS.
 <tr><td>Warhammer 40,000: Space Marine</td><td align="center">✅</td><td align="center">❔</td><td align="center">❌</td><td align="center">✅</td></tr>
 </table>
 
-Yours is missing? [Request it here](../../issues/new)
+Yours is missing? [Request it here](https://github.com/der-frost/coolboot/issues/new)
 
 ## Notes
 
