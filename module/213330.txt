@@ -1,0 +1,6 @@
+format=1
+fassung=1
+name=LEGO Batman 2: DC Super Heroes
+steam=213330
+exe=LEGOBatman2.exe
+ungetestet=1

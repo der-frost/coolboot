@@ -1,0 +1,23 @@
+format=1
+fassung=5
+name=LEGO Batman: The Videogame
+steam=21000
+exe=LEGOBatman.exe
+behoben.de=Alt+Tab geht nicht
+behoben.en=Alt+Tab doesn't work
+behoben.de=Hänger, während die Musik weiterläuft
+behoben.en=Freezes while the music keeps playing
+
+[schalter GRENZE]
+text.de=Auf 60 FPS begrenzen
+text.en=Limit FPS to 60
+zusatz.de=sonst hängt das Spiel vielleicht in der ersten Mission fest
+zusatz.en=otherwise the game might softlock in the first mission
+hilfe.de=Über 60 FPS kann Robins Auto stehen bleiben, dann geht es nicht weiter.
+hilfe.en=Above 60 FPS Robin's car can get stuck and you can't continue.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Das Logo und die Texte beim Start fallen weg.
+hilfe.en=The logo and the text screens at startup are skipped.

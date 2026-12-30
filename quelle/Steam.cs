@@ -15,6 +15,12 @@ namespace DxwndAlternative
     public class Fund
     {
         public string Nummer, Ordner, Name;
+        public string Exe;
+        public string Start;
+        public string Quelle;
+        public bool Epic;
+        public string Laden { get { return Quelle == null ? "Steam" : Epic ? "Epic" : "GOG"; } }
+        public string Merkmal { get { return Quelle == null ? Nummer : Nummer + " " + Quelle; } }
     }
 
     public static class Steam
@@ -93,7 +99,7 @@ namespace DxwndAlternative
                     string spiel = Spielordner(bibliothek, nummer);
                     if (spiel == null) continue;
                     string exe = EchoPatch.ExeZu(spiel, nummer) ?? StartDatei(steam, spiel, nummer);
-                    if (exe != null) exe = Direct3D8.EchteExe(exe);
+                    if (exe != null) exe = Fallout2.EchteExe(Direct3D8.EchteExe(exe));
                     if (exe == null) throw new NichtGefunden(Sprache.T("Das Spiel wurde gefunden, aber darin keine EXE-Datei:\n", "The game was found, but there is no EXE file in it:\n") + spiel + "\n\n" + VonHand);
 
                     return Path.Combine(Path.GetDirectoryName(exe), Kern.EingerichtetFuer(Path.GetDirectoryName(exe)) ?? Path.GetFileName(exe));

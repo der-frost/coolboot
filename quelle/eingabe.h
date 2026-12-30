@@ -22,7 +22,7 @@ static struct { void *dev; int art; HWND fenster; DWORD wunsch, ist; } geraete[1
 static int anzahl_geraete;
 
 static void *alte_maus;
-#ifdef SPIEL_FALLOUT
+#ifdef MIT_FALLOUT
 static void *alte_tabelle;
 #endif
 
@@ -98,13 +98,13 @@ static HRESULT WINAPI neu_Acquire(void *dev)
     }
     if (i >= 0) stufe_anpassen(i);
     hr = ((DiOhne_t)original(dev, DI_Acquire))(dev);
-#ifdef SPIEL_FALLOUT
+#ifdef MIT_FALLOUT
     if (SUCCEEDED(hr) && i >= 0 && geraete[i].art == ART_MAUS && *(void **)dev == alte_tabelle) alte_maus = dev;
 #endif
     return hr;
 }
 
-#ifdef SPIEL_FALLOUT
+#ifdef MIT_FALLOUT
 static HRESULT WINAPI neu_Unacquire(void *dev)
 {
     if (dev == alte_maus) alte_maus = NULL;
@@ -159,6 +159,27 @@ static void maus_nachtragen(void *dev)
     if (geraet_merken(dev, geraet_art(dev), z.fenster, STUFE_EXKLUSIV | STUFE_VORN, STUFE_EXKLUSIV | STUFE_VORN) >= 0) eingabe_anpassen();
 }
 
+#ifdef SPIEL_HITMAN2
+static BOOL h2_klick_holt(void)
+{
+    static BOOL holt = TRUE;
+    static DWORD oben_um;
+    BOOL unten;
+    if (!z.aktiv) return FALSE;
+    if (!im_vordergrund()) {
+        holt = TRUE;
+        oben_um = 0;
+        return TRUE;
+    }
+    if (!holt) return FALSE;
+    unten = GetAsyncKeyState(VK_LBUTTON) < 0 || GetAsyncKeyState(VK_RBUTTON) < 0 || GetAsyncKeyState(VK_MBUTTON) < 0;
+    if (unten) oben_um = 0;
+    else if (!oben_um) oben_um = GetTickCount() | 1;
+    else if (GetTickCount() - oben_um + 1 > 50) holt = FALSE;
+    return holt;
+}
+#endif
+
 static HRESULT WINAPI neu_GetDeviceState(void *dev, DWORD groesse, void *daten)
 {
     typedef HRESULT (WINAPI *DiStand_t)(void *, DWORD, void *);
@@ -173,6 +194,9 @@ static HRESULT WINAPI neu_GetDeviceState(void *dev, DWORD groesse, void *daten)
         memset(daten, 0, 12);
         for (i = 0; i < groesse - 12; i++) knoepfe[i] &= vorher[i];
     }
+#ifdef SPIEL_HITMAN2
+    if (h2_klick_holt()) memset(knoepfe, 0, groesse - 12);
+#endif
     memcpy(vorher, knoepfe, groesse - 12);
     if (ist_blood_money()) bp_mausstand((BYTE *)daten, groesse - 12);
     return hr;
@@ -204,7 +228,7 @@ static void eingabe_einhaengen(void *di, BOOL alt)
 #ifdef MIT_GLACIER
         if (ist_hitman2() || ist_blood_money()) methode_tauschen(dev, DI_GetDeviceState, neu_GetDeviceState, FALSE);
 #endif
-#ifdef SPIEL_FALLOUT
+#ifdef MIT_FALLOUT
         if (alt) {
             alte_tabelle = *(void **)dev;
             methode_tauschen(dev, DI_Unacquire, neu_Unacquire, FALSE);
@@ -215,7 +239,7 @@ static void eingabe_einhaengen(void *di, BOOL alt)
     ((DiOhne_t)METHODE(di, DI_Release))(di);
 }
 
-#ifdef SPIEL_FALLOUT
+#ifdef MIT_FALLOUT
 static void alte_eingabe_umbiegen(void)
 {
     typedef HRESULT (WINAPI *Anlegen)(HINSTANCE, DWORD, void **, void *);
@@ -224,7 +248,11 @@ static void alte_eingabe_umbiegen(void)
     Anlegen anlegen;
     void *di = NULL;
 
+#ifdef SPIEL_FALLOUT2
+    if (fertig || !dll || !ist_fallout2()) return;
+#else
     if (fertig || !dll || !aufloesungspatch()) return;
+#endif
     fertig = TRUE;
     anlegen = (Anlegen)export_suchen(dll, "DirectInputCreateA");
     if (anlegen && SUCCEEDED(anlegen(GetModuleHandleA(NULL), 0x300, &di, NULL)) && di) eingabe_einhaengen(di, TRUE);

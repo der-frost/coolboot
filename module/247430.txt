@@ -1,5 +1,5 @@
 format=1
-fassung=5
+fassung=6
 name=Hitman: Contracts
 steam=247430
 exe=HitmanContracts.exe
@@ -23,6 +23,8 @@ neu.de=Maus beim Spielen im Bild, in Menüs frei
 neu.en=Mouse stays in the picture while playing, free in menus
 neu.de=Zeiger im Menü genau unter der Maus
 neu.en=Menu cursor sits exactly under the mouse
+neu.de=Anisotroper Filter läuft mit 16x, wenn er im Spiel an ist
+neu.en=Anisotropic filtering runs at 16x when it is on in the game
 
 [schalter BREITBILD]
 text.de=Breitbild

@@ -63,10 +63,11 @@ try {
     $icon = Join-Path $temp 'coolboot.ico'
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'icon\1_einschalter.ico') -Destination $icon
     $optionen.CompilerOptions = '/target:winexe /optimize+ /codepage:65001 /win32manifest:"{0}" /win32icon:"{1}"' -f (Join-Path $quelle 'programm.manifest'), $icon
-    [void]$optionen.ReferencedAssemblies.AddRange(@('System.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.IO.Compression.dll', 'System.IO.Compression.FileSystem.dll', 'System.Web.Extensions.dll'))
+    [void]$optionen.ReferencedAssemblies.AddRange(@('System.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.IO.Compression.dll', 'System.IO.Compression.FileSystem.dll', 'System.Web.Extensions.dll', 'System.Xaml.dll'))
+    foreach ($name in 'PresentationCore', 'WindowsBase') { [void]$optionen.ReferencedAssemblies.Add((Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) "WPF\$name.dll")) }
     [void]$optionen.EmbeddedResources.AddRange([string[]](@((Join-Path $temp 'dxwnd_cnc.dll'), $iniPfad, $icon, $d3d8to9, $dxwrapper) + $unsere + $module + $cover))
 
-    [string[]]$dateien = 'Sprache.cs', 'Kern.cs', 'EchoPatch.cs', 'Urfassung.cs', 'Schrift.cs', 'Modul.cs', 'Steam.cs', 'Liste.cs', 'Start.cs', 'Rueckmeldung.cs', 'Dunkel.cs', 'Hilfe.cs', 'Kacheln.cs', 'Fenster.cs', 'Programm.cs' | ForEach-Object { Join-Path $quelle $_ }
+    [string[]]$dateien = 'Sprache.cs', 'Kern.cs', 'EchoPatch.cs', 'Urfassung.cs', 'Schrift.cs', 'Modul.cs', 'Steam.cs', 'Heroic.cs', 'Gog.cs', 'Rechte.cs', 'Liste.cs', 'Start.cs', 'Rueckmeldung.cs', 'Dunkel.cs', 'Hilfe.cs', 'Kacheln.cs', 'Fenster.cs', 'Programm.cs' | ForEach-Object { Join-Path $quelle $_ }
     $compiler = New-Object Microsoft.CSharp.CSharpCodeProvider
     $ergebnis = $compiler.CompileAssemblyFromFile($optionen, $dateien)
     if ($ergebnis.Errors.HasErrors) { throw (($ergebnis.Errors | ForEach-Object { $_.ToString() }) -join "`n") }

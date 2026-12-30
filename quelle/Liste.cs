@@ -91,7 +91,34 @@ namespace DxwndAlternative
         public void Einblenden(string nummer)
         {
             List<string> nummern = Ausgeblendet;
-            if (nummern.RemoveAll(n => nummer == null || n == nummer) > 0) Schreiben(Lesen(), HinweisGesehen, nummern);
+            if (nummern.RemoveAll(n => nummer == null ? !n.StartsWith(RechteAnfang, StringComparison.Ordinal) : n == nummer) > 0) Schreiben(Lesen(), HinweisGesehen, nummern);
+        }
+
+        const string RechteAnfang = "Administrator ", RechteWeg = RechteAnfang + "weg ", RechteBleibt = RechteAnfang + "nein ", RechteAlt = RechteAnfang + "bleibt ";
+
+        public bool? OhneAdministrator(string exe)
+        {
+            List<string> zeilen = Ausgeblendet;
+            if (AdministratorWoerter(exe) != null) return true;
+            return zeilen.Exists(z => z.Equals(RechteBleibt + exe, StringComparison.OrdinalIgnoreCase)) ? (bool?)false : null;
+        }
+
+        public string AdministratorWoerter(string exe, bool nutzer = false)
+        {
+            string zeile = Ausgeblendet.Find(z => IstWeg(z, exe));
+            if (zeile == null) return null;
+            string[] stuecke = zeile.Split('|');
+            return nutzer ? (stuecke.Length > 2 ? stuecke[2] : "") : stuecke.Length > 1 ? stuecke[1] : "RUNASADMIN";
+        }
+
+        static bool IstWeg(string zeile, string exe) { return (zeile + "|").StartsWith(RechteWeg + exe + "|", StringComparison.OrdinalIgnoreCase); }
+
+        public void AdministratorMerken(string exe, bool? weg, string woerter = null)
+        {
+            List<string> zeilen = Ausgeblendet;
+            zeilen.RemoveAll(z => IstWeg(z, exe) || z.Equals(RechteAlt + exe, StringComparison.OrdinalIgnoreCase) || z.Equals(RechteBleibt + exe, StringComparison.OrdinalIgnoreCase));
+            if (weg != null) zeilen.Add((weg.Value ? RechteWeg : RechteBleibt) + exe + (weg.Value && woerter != null ? "|" + woerter : ""));
+            Schreiben(Lesen(), HinweisGesehen, zeilen);
         }
 
         public List<Eintrag> Lesen()
@@ -152,6 +179,8 @@ namespace DxwndAlternative
             if (modul != null && modul.Name != "") return modul.Name;
             Match steam = Regex.Match(exe, @"\\steamapps\\common\\([^\\]+)\\", RegexOptions.IgnoreCase);
             if (steam.Success) return steam.Groups[1].Value;
+            string heroic = Heroic.NameZu(exe);
+            if (heroic != null) return heroic;
             try
             {
                 string produkt = FileVersionInfo.GetVersionInfo(exe).ProductName;

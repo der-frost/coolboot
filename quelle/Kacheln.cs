@@ -147,6 +147,7 @@ namespace DxwndAlternative
         public bool Gesucht;
         readonly Hauptfenster fenster;
         readonly string name;
+        string laden;
         readonly Wegknopf weg;
         readonly Startknopf starten;
         readonly Plusknopf plus;
@@ -168,7 +169,7 @@ namespace DxwndAlternative
             Spiel = spiel;
             Fund = fund;
             name = fund != null ? fund.Name : Spieleliste.Anzeigename(spiel.Exe);
-            AccessibleName = name;
+            Text = AccessibleName = name;
             AccessibleRole = AccessibleRole.ListItem;
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             BackColor = Dunkel.Hintergrund;
@@ -196,6 +197,18 @@ namespace DxwndAlternative
         }
 
         public string Titel { get { return name; } }
+        public string GanzerTitel { get { return laden == null ? name : name + " (" + laden + ")"; } }
+
+        public string Laden
+        {
+            set
+            {
+                if (laden == value) return;
+                laden = value;
+                Text = AccessibleName = GanzerTitel;
+                if (Width > 0) OnSizeChanged(EventArgs.Empty);
+            }
+        }
 
         public void Uebernehmen(Kachel alt)
         {
@@ -226,6 +239,11 @@ namespace DxwndAlternative
             while (ende > 0 && Breite(name.Substring(0, ende)) > breite) ende = name.LastIndexOf(' ', ende - 1);
             if (ende <= 0) ende = name.IndexOf(' ');
             zeilen = ende <= 0 || ende == name.Length ? new[] { name } : new[] { name.Substring(0, ende), name.Substring(ende + 1) };
+            if (laden != null)
+            {
+                Array.Resize(ref zeilen, zeilen.Length + 1);
+                zeilen[zeilen.Length - 1] = laden;
+            }
             zeilenhoehe = TextRenderer.MeasureText("X", schrift, Size.Empty, Namensart).Height;
             int hoehe = zeilen.Length * zeilenhoehe;
             namensplatz = new Rectangle(platz.Left + rand, platz.Bottom - fenster.S(9) - hoehe, breite, hoehe);
@@ -395,9 +413,9 @@ namespace DxwndAlternative
         [DllImport("user32", CharSet = CharSet.Unicode)] static extern int PrivateExtractIcons(string datei, int stelle, int breite, int hoehe, IntPtr[] symbole, int[] nummern, int anzahl, int art);
         [DllImport("user32")] static extern bool DestroyIcon(IntPtr symbol);
 
-        public static Kachelbild Laden(string exe, int symbol)
+        public static Kachelbild Laden(string exe, int symbol, List<string> steamordner)
         {
-            Kachelbild bild = Cover(() => Module.Cover(exe), () => Steam.CoverZu(exe));
+            Kachelbild bild = Cover(() => Module.Cover(exe), () => Steam.CoverZu(exe) ?? Heroic.CoverZu(exe) ?? Gog.CoverZu(exe));
             if (bild != null) return bild;
 
             var symbole = new IntPtr[1];
@@ -408,7 +426,7 @@ namespace DxwndAlternative
 
         public static Kachelbild Laden(Fund fund, List<string> steamordner)
         {
-            return Cover(() => Module.CoverZuNummer(fund.Nummer), () => Steam.Cover(fund.Nummer, steamordner));
+            return Cover(() => Module.CoverZuNummer(fund.Nummer), () => (fund.Quelle == null ? null : Heroic.CoverZu(fund.Ordner + "\\x") ?? Gog.CoverZu(fund.Ordner + "\\x")) ?? Steam.Cover(fund.Nummer, steamordner));
         }
 
         static Kachelbild Cover(Func<Stream> unseres, Func<string> vonSteam)
@@ -420,7 +438,7 @@ namespace DxwndAlternative
                         using (Image cover = Image.FromStream(eigenes)) return new Kachelbild(new Bitmap(cover), true);
                 string datei = vonSteam();
                 if (datei != null)
-                    using (var inhalt = new MemoryStream(File.ReadAllBytes(datei)))
+                    using (var inhalt = Lesbar(File.ReadAllBytes(datei)))
                     using (Image cover = Image.FromStream(inhalt)) return new Kachelbild(new Bitmap(cover), true);
             }
             catch (IOException) { }
@@ -428,7 +446,29 @@ namespace DxwndAlternative
             catch (ArgumentException) { }
             catch (ExternalException) { }
             catch (OutOfMemoryException) { }
+            catch (NotSupportedException) { }
+            catch (FormatException) { }
             return null;
+        }
+
+        static MemoryStream Lesbar(byte[] inhalt)
+        {
+            if (inhalt.Length < 12 || System.Text.Encoding.ASCII.GetString(inhalt, 0, 4) != "RIFF" || System.Text.Encoding.ASCII.GetString(inhalt, 8, 4) != "WEBP") return new MemoryStream(inhalt);
+            return AusWebp(inhalt);
+        }
+
+        static MemoryStream AusWebp(byte[] inhalt)
+        {
+            var ziel = new MemoryStream();
+            using (var quelle = new MemoryStream(inhalt))
+            {
+                var bild = System.Windows.Media.Imaging.BitmapDecoder.Create(quelle, System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+                var schreiber = new System.Windows.Media.Imaging.BmpBitmapEncoder();
+                schreiber.Frames.Add(bild.Frames[0]);
+                schreiber.Save(ziel);
+            }
+            ziel.Position = 0;
+            return ziel;
         }
     }
 
@@ -708,10 +748,10 @@ namespace DxwndAlternative
             Controls.AddRange(new Control[] { titel, einrichten, unterstuetzte, lizenzen });
         }
 
-        public void Zeigen(Fund neu)
+        public void Zeigen(Fund neu, string name)
         {
             fund = neu;
-            titel.Text = AccessibleName = neu.Name;
+            titel.Text = AccessibleName = name;
             PerformLayout();
         }
 
@@ -744,7 +784,7 @@ namespace DxwndAlternative
         Eintrag spiel;
         bool da;
         Modus modus;
-        bool gepatcht, zwei, zeigtPatch, neben;
+        bool gepatcht, zwei, zeigtPatch, neben, schalterBleiben;
 
         public Seite(Hauptfenster fenster)
         {
@@ -801,9 +841,9 @@ namespace DxwndAlternative
             fundseite.BringToFront();
         }
 
-        public void Zeigen(Fund neu)
+        public void Zeigen(Fund neu, string name)
         {
-            fundseite.Zeigen(neu);
+            fundseite.Zeigen(neu, name);
             fundseite.Visible = true;
         }
 
@@ -815,7 +855,7 @@ namespace DxwndAlternative
             Auffrischen();
         }
 
-        public void Zeigen(Eintrag neu)
+        public void Zeigen(Eintrag neu, string name)
         {
             fundseite.Visible = false;
             bool anderes = spiel == null || spiel.Exe != neu.Exe, vorher = gepatcht;
@@ -823,7 +863,6 @@ namespace DxwndAlternative
             {
                 spiel = neu;
                 SuspendLayout();
-                titel.Text = AccessibleName = Spieleliste.Anzeigename(neu.Exe);
                 tipp.SetToolTip(titel, neu.Exe);
                 foreach (Schieber alt in schalter) alt.Dispose();
                 schalter.Clear();
@@ -832,6 +871,7 @@ namespace DxwndAlternative
                 SchalterAnlegen(Path.GetDirectoryName(neu.Exe));
                 ResumeLayout(false);
             }
+            titel.Text = AccessibleName = name;
             Auffrischen();
             if (!anderes && vorher == gepatcht) return;
             zeigtPatch = gepatcht;
@@ -868,7 +908,7 @@ namespace DxwndAlternative
                 catch (UnauthorizedAccessException) { }
             }
             zwei = da && EchoPatch.Gilt(ordner);
-            gepatcht = neben = false;
+            gepatcht = neben = schalterBleiben = false;
             if (zwei)
             {
                 string fassung = null, titelPatch = EchoPatch.Titel(ordner);
@@ -890,7 +930,10 @@ namespace DxwndAlternative
                 catch (IOException) { }
                 catch (UnauthorizedAccessException) { }
                 Modul modul = Module.Zu(ordner);
-                if (!zeigtPatch && modul != null) punkte.Setzen(modul.Behoben, modul.Neu);
+                schalterBleiben = EchoPatch.SchalterBleiben(ordner);
+                if (schalterBleiben) rat.Setzen(zeigtPatch ? new[] { Sprache.T("Fang ein neues Spiel an. Jede Version hat ihre eigenen Spielstände.", "Start a new game. Each version has its own saves.") }
+                    : modul == null ? new string[0] : modul.Tipps);
+                if ((!zeigtPatch || schalterBleiben) && modul != null) punkte.Setzen(modul.Behoben, modul.Neu);
                 else if (neben) punkte.Setzen(new[] { Sprache.T("Alt+Tab geht nicht", "Alt+Tab doesn't work") },
                     new[] { Sprache.T("Maus beim Spielen im Bild, in Menüs frei", "Mouse stays in the picture while playing, free in menus"),
                         Sprache.T("Im Spiel ist Vollbild immer an, damit Alt+Tab geht. Fenster oder Vollbild-Fenster wählst du hier in coolboot.", "Fullscreen is always on in the game so that Alt+Tab works. You choose window or fullscreen window here in coolboot.") });
@@ -972,14 +1015,15 @@ namespace DxwndAlternative
             Mitte.SetBounds(0, y, Width, Math.Max(0, Height - fenster.S(44) - y));
             int oben = Mitte.AutoScrollPosition.Y;
             y = 0;
+            bool mitSchaltern = eingerichtet && (gepatcht ? patchseite && schalterBleiben : !patchseite);
             foreach (Schieber einer in schalter)
             {
-                einer.Visible = eingerichtet && !gepatcht && !patchseite;
+                einer.Visible = mitSchaltern;
                 hoehe = einer.Hoehe(breite);
                 einer.SetBounds(rand, y + oben, breite, hoehe);
-                if (eingerichtet && !gepatcht && !patchseite) y += hoehe;
+                if (mitSchaltern) y += hoehe;
             }
-            bool mitRat = eingerichtet && !rat.Leer && !zeigtPatch;
+            bool mitRat = eingerichtet && !rat.Leer && (!zeigtPatch || schalterBleiben);
             ratKopf.Visible = rat.Visible = mitRat;
             if (mitRat)
             {

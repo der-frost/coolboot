@@ -1,5 +1,5 @@
 format=1
-fassung=2
+fassung=3
 name=Dark Sector
 steam=29900
 exe=DS.exe
@@ -9,6 +9,8 @@ behoben.de=Schwarzes Bild über 2048 Pixel
 behoben.en=Black screen above 2048 pixels
 behoben.de=Gequetschtes Breitbild
 behoben.en=Squashed widescreen
+neu.de=Schärfere Texturen in der Ferne (16x anisotroper Filter)
+neu.en=Sharper textures in the distance (16x anisotropic filtering)
 
 [schalter INTRO]
 text.de=Intro überspringen

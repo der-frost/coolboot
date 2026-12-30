@@ -1,0 +1,6 @@
+format=1
+fassung=1
+name=Fallout Tactics
+steam=38420
+exe=BOS.exe
+ungetestet=1

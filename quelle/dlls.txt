@@ -5,6 +5,7 @@ d3d9_risen1
 d3d9_risen2
 d3d9_metro
 d3d9_fallout
+d3d9_fallout2
 d3d9_contracts
 d3d9_hitman2
 d3d9_bloodmoney
@@ -14,6 +15,8 @@ d3d9_syberia2
 d3d9_fear
 d3d9_fear2
 d3d9_mafia
+d3d9_spacemarine
+d3d9_legobatman
 dxgi_absolution
 d3d9_64
 d3d9_risen1_64

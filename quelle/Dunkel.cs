@@ -155,6 +155,15 @@ namespace DxwndAlternative
     class Druckknopf : Button
     {
         public override void NotifyDefault(bool wert) { }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            if (Enabled) return;
+            Rectangle innen = Rectangle.Inflate(ClientRectangle, -6, -6);
+            using (var grund = new SolidBrush(BackColor)) e.Graphics.FillRectangle(grund, innen);
+            TextRenderer.DrawText(e.Graphics, Text, Font, innen, Dunkel.Nebentext, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+        }
     }
 
     class DunklesFenster : Form
@@ -224,9 +233,15 @@ namespace DxwndAlternative
             tafel.Controls.Add(knoepfe, 0, 1);
             tafel.SetColumnSpan(knoepfe, 2);
             Controls.Add(tafel);
-            CancelButton = rechts;
             AcceptButton = zweiterVorn ? rechts : links;
             ActiveControl = zweiterVorn ? rechts : links;
+        }
+
+        protected override bool ProcessDialogKey(Keys taste)
+        {
+            if (taste != Keys.Escape) return base.ProcessDialogKey(taste);
+            DialogResult = DialogResult.Cancel;
+            return true;
         }
 
         public static bool WunschZeigen(IWin32Window besitzer, string text)

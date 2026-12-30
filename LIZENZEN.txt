@@ -5,6 +5,8 @@ Nicht enthalten, wird bei F.E.A.R. auf Klick von GitHub geladen: EchoPatch von W
 Not included, downloaded from GitHub on click for F.E.A.R.: EchoPatch by Wemino, GPL-3.0, https://github.com/Wemino/EchoPatch
 Nicht enthalten, wird bei Mafia auf Klick von GitHub geladen: Fusion Fix von ThirteenAG, GPL-3.0, https://github.com/ThirteenAG/WidescreenFixesPack
 Not included, downloaded from GitHub on click for Mafia: Fusion Fix by ThirteenAG, GPL-3.0, https://github.com/ThirteenAG/WidescreenFixesPack
+Nicht enthalten, wird bei Fallout 2 auf Klick von GitHub geladen: Unofficial Patch von BGforgeNet, https://github.com/BGforgeNet/Fallout2_Unofficial_Patch
+Not included, downloaded from GitHub on click for Fallout 2: Unofficial Patch by BGforgeNet, https://github.com/BGforgeNet/Fallout2_Unofficial_Patch
 
 
 === Cover ===

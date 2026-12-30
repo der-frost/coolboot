@@ -36,14 +36,34 @@ static const char *const spiele_mit_fester_bildform[] = {
 };
 #endif
 
+#ifdef SPIEL_LEGOBATMAN
+static const char *const spiele_wie_legobatman[] = {
+    "Game.exe",
+    "LEGOBatman.exe",
+};
+SPIELFRAGE(ist_legobatman, spiele_wie_legobatman)
+#define spiel_ohne_maus ist_legobatman
+#define spiele_mit_langer_suche spiele_wie_legobatman
+#define spiel_hoechstens_60() (GRENZE && ist_legobatman())
+#endif
+
 #ifdef SPIEL_DARKSECTOR
 static const char *const spiele_mit_netz[] = {
     "DS.exe",
 };
 
+SPIELFRAGE(ist_darksector, spiele_mit_netz)
+
 static const char *const spiele_mit_breitbild[] = {
     "DS.exe",
 };
+#endif
+
+#ifdef SPIEL_SPACEMARINE
+static const char *const spiele_wie_spacemarine[] = {
+    "SpaceMarine.exe",
+};
+SPIELFRAGE(ist_spacemarine, spiele_wie_spacemarine)
 #endif
 
 #ifdef SPIEL_RISEN1
@@ -142,6 +162,14 @@ static const char *const spiele_wie_fear[] = {
 };
 SPIELFRAGE(ist_fear, spiele_wie_fear)
 #define spiel_hoechstens_60 ist_fear
+#endif
+
+#ifdef SPIEL_FALLOUT2
+static const char *const spiele_wie_fallout2[] = {
+    "fallout2.exe",
+    "fallout2HR.exe",
+};
+SPIELFRAGE(ist_fallout2, spiele_wie_fallout2)
 #endif
 
 #ifdef SPIEL_FEAR2

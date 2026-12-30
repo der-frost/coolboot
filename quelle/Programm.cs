@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
 using System.Threading;
@@ -9,7 +10,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("coolboot")]
 [assembly: AssemblyDescription("Alte Vollbildspiele im Fenster")]
-[assembly: AssemblyVersion("0.16.4.0")]
+[assembly: AssemblyVersion("0.17.0.0")]
 
 namespace DxwndAlternative
 {
@@ -19,11 +20,14 @@ namespace DxwndAlternative
 
         const string EinrichtenAngabe = "/einrichten:";
         const string EntfernenAngabe = "/entfernen";
+        public const string RechteWeg = "/administrator:weg", RechteZurueck = "/administrator:zurueck";
         public const string PatchLaden = "/echopatch:laden", PatchWeg = "/echopatch:weg";
-        const string PruefungAngabe = "/pruefung:", SteamAngabe = "/steam:";
+        const string PruefungAngabe = "/pruefung:", SteamAngabe = "/steam:", HeroicAngabe = "/heroic:", GogAngabe = "/gog:", RechteAngabe = "/rechte:";
         const string SpracheAngabe = "/sprache:";
 
         public static string Misslungen { get { return Sprache.T("Das hat nicht geklappt.\n\n", "That didn't work.\n\n"); } }
+
+        [DllImport("user32")] static extern bool AllowSetForegroundWindow(int prozess);
 
         [STAThread]
         static int Main(string[] args)
@@ -40,6 +44,7 @@ namespace DxwndAlternative
             try
             {
                 var kern = Kern.AusProgramm();
+                if (args.Length > 1 && IstAdministrator()) AllowSetForegroundWindow(-1);
 
                 Modus modus;
                 string schalter;
@@ -61,7 +66,7 @@ namespace DxwndAlternative
                     else
                     {
                         Patchfassung neu = EchoPatch.Neueste(ordner);
-                        ergebnis = Kern.PatchEinbauen(ordner, EchoPatch.Laden(neu), neu.Name);
+                        ergebnis = Kern.PatchEinbauen(ordner, EchoPatch.Laden(neu), neu);
                         if (ergebnis.Ausgang != Ausgang.Abgelehnt && EchoPatch.Neben(ordner) && Kern.ModusVon(ordner) == Modus.Ohne) ergebnis = kern.Einrichten(args[1], Modus.Ohne);
                     }
                     if (ergebnis.Ausgang != Ausgang.Abgelehnt) return 0;
@@ -69,16 +74,52 @@ namespace DxwndAlternative
                     return 1;
                 }
 
+                if ((args.Length == 2 && args[0] == RechteWeg) || (args.Length == 3 && args[0] == RechteZurueck))
+                {
+                    Rechte.AusWindows();
+                    if (args[0] == RechteWeg) Rechte.Weg(args[1], false);
+                    else Rechte.Zurueck(args[1], args[2], false);
+                    return 0;
+                }
+
                 var dateien = new List<string>(args);
                 bool pruefung = dateien.Count > 0 && dateien[0].StartsWith(PruefungAngabe, StringComparison.Ordinal);
                 string liste = pruefung ? dateien[0].Substring(PruefungAngabe.Length) : Spieleliste.Standard;
                 if (pruefung) dateien.RemoveAt(0);
-                else Hauptfenster.Steamordner = () => Steam.Ordner("");
+                else
+                {
+                    Hauptfenster.Steamordner = () => Steam.Ordner("");
+                    Heroic.Ordner = Heroic.Echter;
+                    Gog.Eingetragene = Gog.AusWindows;
+                    Gog.Bilder = Gog.EchteBilder;
+                    Rechte.AusWindows();
+                }
                 if (pruefung && dateien.Count > 0 && dateien[0].StartsWith(SteamAngabe, StringComparison.Ordinal))
                 {
                     string steam = dateien[0].Substring(SteamAngabe.Length);
                     dateien.RemoveAt(0);
                     Hauptfenster.Steamordner = () => new List<string> { steam };
+                }
+                if (pruefung && dateien.Count > 0 && dateien[0].StartsWith(HeroicAngabe, StringComparison.Ordinal))
+                {
+                    Heroic.Ordner = dateien[0].Substring(HeroicAngabe.Length);
+                    dateien.RemoveAt(0);
+                }
+                if (pruefung && dateien.Count > 0 && dateien[0].StartsWith(GogAngabe, StringComparison.Ordinal))
+                {
+                    string gog = dateien[0].Substring(GogAngabe.Length);
+                    dateien.RemoveAt(0);
+                    Gog.Bilder = Path.Combine(gog, "webcache");
+                    Gog.Eingetragene = () => new List<string>(File.ReadAllLines(Path.Combine(gog, "spiele.txt"))).ConvertAll(z => new KeyValuePair<string, string>(z.Split('\t')[0], z.Split('\t')[1]));
+                }
+                if (pruefung && dateien.Count > 0 && dateien[0].StartsWith(RechteAngabe, StringComparison.Ordinal))
+                {
+                    string ersatz = dateien[0].Substring(RechteAngabe.Length);
+                    dateien.RemoveAt(0);
+                    Rechte.Direkt = true;
+                    Func<int, string> wo = teil => teil == 2 ? ersatz + ".nutzer" : ersatz;
+                    Rechte.Lesen = (teil, exe) => teil != 1 && File.Exists(wo(teil)) ? File.ReadAllText(wo(teil)) : null;
+                    Rechte.Schreiben = delegate(int teil, string exe, string inhalt) { if (inhalt == null) File.Delete(wo(teil)); else File.WriteAllText(wo(teil), inhalt); };
                 }
                 DunklesFenster.OhneFokus = pruefung;
                 Application.Run(new Hauptfenster(kern, new Spieleliste(liste), dateien));
@@ -148,7 +189,7 @@ namespace DxwndAlternative
         public static Eintrag EchtesZiel(string pfad)
         {
             Eintrag ziel = Ziel(pfad);
-            ziel.Exe = Direct3D8.EchteExe(ziel.Exe);
+            ziel.Exe = Fallout2.EchteExe(Direct3D8.EchteExe(ziel.Exe));
             return ziel;
         }
 

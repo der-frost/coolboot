@@ -1,0 +1,23 @@
+format=1
+fassung=4
+name=Fallout 2
+steam=38410
+exe=fallout2HR.exe
+neu.de=Zeiger bleibt stehen, wenn die Maus das Bild verlässt
+neu.en=Cursor stays put when the mouse leaves the picture
+neu.de=Schutz gegen Einfrieren im Kampf ist immer an
+neu.en=Protection against freezing in combat is always on
+
+[schalter ANZEIGEN]
+text.de=Größere UI
+text.en=Bigger UI
+zusatz.de=für FullHD und mehr empfohlen
+zusatz.en=recommended for Full HD and up
+hilfe.de=Alles wird größer, dafür siehst du weniger von der Karte. Die Auflösung im Spiel gilt dann nicht.
+hilfe.en=Everything gets bigger, but you see less of the map. The resolution set in the game is ignored.
+
+[schalter INTRO]
+text.de=Intro überspringen
+text.en=Skip intro
+hilfe.de=Die Filme beim Start fallen weg.
+hilfe.en=The videos at startup are skipped.

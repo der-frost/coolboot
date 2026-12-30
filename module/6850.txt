@@ -1,5 +1,5 @@
 format=1
-fassung=6
+fassung=8
 name=Hitman 2: Silent Assassin
 steam=6850
 exe=hitman2.exe
@@ -12,6 +12,8 @@ neu.de=Maus beim Spielen im Bild, in Menüs frei
 neu.en=Mouse stays in the picture while playing, free in menus
 neu.de=Zeiger im Menü genau unter der Maus
 neu.en=Menu cursor sits exactly under the mouse
+neu.de=GOG stellt das Spiel auf Administrator, Windows fragt deshalb bei jedem Start nach. Lässt sich abstellen
+neu.en=GOG sets the game to run as administrator, so Windows asks at every start. Can be turned off
 
 [schalter BREITBILD]
 text.de=Breitbild

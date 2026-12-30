@@ -23,7 +23,7 @@ namespace DxwndAlternative
         readonly LinkLabel verstecktes;
         List<Kachel> kacheln = new List<Kachel>();
         List<Fund> gefunden = new List<Fund>();
-        bool sucht, wenigerGesehen;
+        bool sucht, wenigerGesehen, nachgesehen;
         List<string> steam = new List<string>();
         readonly System.Windows.Forms.Timer uhr = new System.Windows.Forms.Timer { Interval = 5000 };
 
@@ -82,8 +82,8 @@ namespace DxwndAlternative
 
             Auffrischen();
             ActiveControl = regal;
-            Activated += delegate { Auffrischen(); Suchen(false); };
-            uhr.Tick += delegate { if (WindowState != FormWindowState.Minimized && CanFocus) Suchen(true); };
+            Activated += delegate { if (wartet) return; Auffrischen(); Suchen(false); };
+            uhr.Tick += delegate { if (WindowState != FormWindowState.Minimized && CanFocus && !wartet) Suchen(true); };
             Disposed += delegate { uhr.Dispose(); };
             Shown += delegate { BilderHolen(); Suchen(false); uhr.Start(); BeginInvoke((Action)delegate { HinweisZeigen(); Hinzufuegen(dateien); }); };
         }
@@ -191,6 +191,7 @@ namespace DxwndAlternative
 
         void Hinzufuegen(List<string> dateien)
         {
+            if (wartet) return;
             foreach (string datei in dateien)
             {
                 Eintrag spiel;
@@ -224,12 +225,13 @@ namespace DxwndAlternative
             if (nummer != null) liste.Einblenden(nummer);
             ausgewaehlt = spiel.Exe;
             Auffrischen();
+            RechteKlaeren(spiel.Exe);
             return true;
         }
 
         void Suchen(bool kurz)
         {
-            if (sucht || !IsHandleCreated || kurz && steam.Count == 0) return;
+            if (sucht || !IsHandleCreated) return;
             sucht = true;
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -239,6 +241,8 @@ namespace DxwndAlternative
                 {
                     if (!kurz) wo = Steamordner();
                     neu = Steam.Installiert(Module.Nummern, wo);
+                    foreach (Fund fund in Heroic.Installiert(Module.Nummern, kurz)) if (!Dabei(neu, fund)) neu.Add(fund);
+                    neu.AddRange(Gog.Installiert(Module.Nummern, kurz).FindAll(g => !neu.Exists(f => f.Quelle == "heroic" && f.Ordner.Equals(g.Ordner, StringComparison.OrdinalIgnoreCase))));
                 }
                 catch (Exception) { }
                 try
@@ -252,10 +256,12 @@ namespace DxwndAlternative
                         if (weniger && !wenigerGesehen)
                         {
                             wenigerGesehen = true;
-                            neu.AddRange(gefunden.FindAll(f => !neu.Exists(n => n.Nummer == f.Nummer)));
+                            neu.AddRange(gefunden.FindAll(f => !Dabei(neu, f)));
                         }
                         else wenigerGesehen = false;
-                        if (!weniger && !mehr) return;
+                        bool erstes = !nachgesehen;
+                        nachgesehen = true;
+                        if (!weniger && !mehr && !erstes) return;
                         gefunden = neu;
                         Auffrischen();
                     });
@@ -271,14 +277,14 @@ namespace DxwndAlternative
 
         public void Einrichten(Fund fund)
         {
-            try { Aufnehmen(new Eintrag { Exe = Path.GetFullPath(Steam.Exe("steam://rungameid/" + fund.Nummer, Steamordner())) }); }
+            try { if (Aufnehmen(new Eintrag { Exe = fund.Quelle != null ? Heroic.ExeZu(fund) : Path.GetFullPath(Steam.Exe("steam://rungameid/" + fund.Nummer, Steamordner())) })) liste.Einblenden(fund.Merkmal); }
             catch (NichtGefunden fehler) { Programm.Melden(this, fehler.Message); }
             catch (Exception fehler) { Programm.Melden(this, Programm.Misslungen + fehler.Message); }
         }
 
         public void Ausblenden(Fund fund)
         {
-            liste.Ausblenden(fund.Nummer);
+            liste.Ausblenden(fund.Merkmal);
             Auffrischen();
         }
 
@@ -291,6 +297,33 @@ namespace DxwndAlternative
         static bool Gehoert(string exe, Fund fund)
         {
             return exe.StartsWith(fund.Ordner + "\\", StringComparison.OrdinalIgnoreCase) && (EchoPatch.Nummer(exe) ?? fund.Nummer) == fund.Nummer;
+        }
+
+        void Unterscheiden(List<Kachel> alle)
+        {
+            var laeden = new List<string>();
+            foreach (Kachel kachel in alle)
+            {
+                Kachel diese = kachel;
+                bool doppelt = alle.Exists(k => k != diese && k.Titel.Equals(diese.Titel, StringComparison.OrdinalIgnoreCase));
+                laeden.Add(doppelt ? Laden(diese) : null);
+            }
+            for (int i = 0; i < alle.Count; i++)
+            {
+                string laden = laeden[i], titel = alle[i].Titel;
+                bool gleich = false;
+                for (int j = 0; j < alle.Count; j++) gleich |= j != i && laeden[j] == laden && alle[j].Titel.Equals(titel, StringComparison.OrdinalIgnoreCase);
+                bool doppelt = alle.FindAll(k => k.Titel.Equals(titel, StringComparison.OrdinalIgnoreCase)).Count > 1;
+                if (doppelt && nachgesehen && (laden == null || gleich)) laden = Path.GetFileName(alle[i].Fund != null ? alle[i].Fund.Ordner : Path.GetDirectoryName(alle[i].Spiel.Exe));
+                alle[i].Laden = laden;
+            }
+        }
+
+        string Laden(Kachel kachel)
+        {
+            Fund fund = kachel.Fund ?? gefunden.Find(f => Gehoert(kachel.Spiel.Exe, f));
+            if (fund != null) return fund.Laden;
+            return kachel.Spiel.Exe.IndexOf(@"\steamapps\common\", StringComparison.OrdinalIgnoreCase) >= 0 ? "Steam" : null;
         }
 
         public void Waehlen(string exe)
@@ -350,6 +383,7 @@ namespace DxwndAlternative
                 if (modus != Modus.Ohne || EchoPatch.Neben(ordner)) repariert = Sprache.T(" Im Spielordner fehlten Dateien dieses Programms oder waren älter, sie sind jetzt erneuert.",
                     " Some of this program's files in the game folder were missing or older, they have been renewed.");
             }
+            RechteKlaeren(spiel.Exe);
             try { Melde(Spielstart.Starten(spiel) + repariert); }
             catch (Win32Exception fehler) { Programm.Melden(this, Sprache.T("Das Spiel ließ sich nicht starten.\n\n", "The game couldn't be started.\n\n") + fehler.Message); }
         }
@@ -383,6 +417,7 @@ namespace DxwndAlternative
             }
             liste.Weg(exe);
             Auffrischen();
+            RechteZurueck(exe);
         }
 
         bool Aendern(string exe, Modus modus, string schalter = null, bool an = false)
@@ -420,8 +455,17 @@ namespace DxwndAlternative
             if (Laedt) return;
             string exe = spiel.Exe, ordner = Path.GetDirectoryName(exe), da = EchoPatch.Eingebaut(ordner), titel = EchoPatch.Titel(ordner);
             Laedt = true;
-            Melde("");
+            Melde(Sprache.T("Sucht die neueste Fassung …", "Looking for the latest version …"));
             Auffrischen();
+            Patchfassung laufend = null;
+            var uhr = new System.Windows.Forms.Timer { Interval = 200 };
+            uhr.Tick += delegate
+            {
+                Patchfassung was = laufend;
+                if (IsDisposed || !Laedt) uhr.Dispose();
+                else if (was != null) Melde(Ladestand(was));
+            };
+            uhr.Start();
             ThreadPool.QueueUserWorkItem(delegate
             {
                 Patchfassung neu = null;
@@ -430,7 +474,12 @@ namespace DxwndAlternative
                 try
                 {
                     neu = EchoPatch.Neueste(ordner);
-                    if (neu.Name != da) zip = EchoPatch.Laden(neu);
+                    if (neu.Name != da)
+                    {
+                        EchoPatch.Geladen = 0;
+                        laufend = neu;
+                        zip = EchoPatch.Laden(neu);
+                    }
                 }
                 catch (InvalidDataException e) { fehler = e.Message; }
                 catch (Exception e)
@@ -442,9 +491,11 @@ namespace DxwndAlternative
                     BeginInvoke((Action)delegate
                     {
                         Laedt = false;
+                        uhr.Dispose();
+                        Melde("");
                         if (fehler != null) Programm.Melden(this, fehler);
                         else if (zip == null) Melde(Sprache.T(EchoPatch.Genau(titel, da) + " ist schon die neueste Fassung.", EchoPatch.Genau(titel, da) + " is already the latest version."));
-                        else if (PatchAendern(() => Kern.PatchEinbauen(ordner, zip, neu.Name), Programm.PatchLaden, exe))
+                        else if (PatchAendern(() => Kern.PatchEinbauen(ordner, zip, neu), Programm.PatchLaden, exe))
                         {
                             string jetzt = EchoPatch.Eingebaut(ordner);
                             if (EchoPatch.Neben(ordner) && Kern.ModusVon(ordner) == Modus.Ohne && !Aendern(exe, Modus.Ohne)) { Auffrischen(); return; }
@@ -458,16 +509,25 @@ namespace DxwndAlternative
             });
         }
 
+        static string Ladestand(Patchfassung was)
+        {
+            const double Mega = 1024 * 1024;
+            long ganz = was.Groesse + (was.Dazu == null ? 0 : was.Dazu.Groesse);
+            string form = ganz < 10 * Mega ? "0.0" : "0", da = (Math.Min(EchoPatch.Geladen, ganz) / Mega).ToString(form), alles = (ganz / Mega).ToString(form);
+            return Sprache.T(was.Titel + " wird geladen … " + da + " von " + alles + " MB", "Downloading " + was.Titel + " … " + da + " of " + alles + " MB");
+        }
+
         public void PatchEntfernen(string exe)
         {
             if (Laedt) return;
             List<Eintrag> teile = Geschwister(exe);
-            List<Modus> vorher = teile.ConvertAll(e => EchoPatch.Vorher(e.Exe));
-            List<bool> intro = teile.ConvertAll(e => EchoPatch.IntroVorher(e.Exe)), ui = teile.ConvertAll(e => EchoPatch.UiVorher(e.Exe));
-            string text = "", zweiter = EchoPatch.Schalter(Path.GetDirectoryName(exe));
+            string text = "", ordner = Path.GetDirectoryName(exe), zweiter = EchoPatch.Schalter(ordner);
+            bool bleibt = EchoPatch.SchalterBleiben(ordner) && Kern.ModusVon(ordner) != Modus.Ohne;
+            List<Modus> vorher = teile.ConvertAll(e => bleibt ? Kern.ModusVon(ordner) : EchoPatch.Vorher(e.Exe));
+            List<bool> intro = teile.ConvertAll(e => bleibt ? Kern.An(ordner, Vorspann.Schalter) : EchoPatch.IntroVorher(e.Exe)), ui = teile.ConvertAll(e => bleibt ? Kern.An(ordner, zweiter) : EchoPatch.UiVorher(e.Exe));
             if (PatchAendern(delegate
             {
-                Ergebnis ergebnis = EchoPatch.Entfernen(Path.GetDirectoryName(exe));
+                Ergebnis ergebnis = EchoPatch.Entfernen(ordner);
                 text = ergebnis.Text;
                 return ergebnis;
             }, Programm.PatchWeg, exe))
@@ -512,9 +572,82 @@ namespace DxwndAlternative
             return false;
         }
 
-        bool AlsAdministrator(string angabe, string text)
+        void RechteKlaeren(string exe)
         {
-            Enabled = false;
+            if (!Rechte.Da(exe) || liste.OhneAdministrator(exe) == false) return;
+            string warum = Gog.Von(exe)
+                ? Sprache.T("GOG hat eingestellt, dass Windows dieses Spiel als Administrator und im Modus für Windows XP startet. Deshalb fragt Windows jedes Mal nach.\n\n",
+                    "GOG has set this game to run as administrator and in Windows XP mode. That's why Windows asks for permission every time.\n\n")
+                : Sprache.T("Windows startet dieses Spiel als Administrator und fragt deshalb jedes Mal nach.\n\n",
+                    "Windows runs this game as administrator, so it asks for permission every time.\n\n");
+            string dazu = Rechte.Welche(exe, false).Count == 0 ? "" : Sprache.T(" Dafür fragt Windows jetzt einmal nach.", " Windows will ask once now.");
+            DialogResult antwort = Programm.Meldung(this, warum + Sprache.T("Mit coolboot braucht das Spiel das nicht. Wenn dich die Nachfrage stört, kann coolboot es abstellen.",
+                    "With coolboot the game doesn't need this. If the prompt bothers you, coolboot can turn it off.") + dazu
+                + Sprache.T(" Beim Entfernen stellt coolboot es wieder zurück.\n\nAbstellen?", " coolboot turns it back on when you remove the game.\n\nTurn it off?"), MessageBoxButtons.YesNo);
+            if (antwort == DialogResult.No) liste.AdministratorMerken(exe, false);
+            if (antwort != DialogResult.Yes) return;
+            string alle = RechteDazu(exe, false), eigene = RechteDazu(exe, true);
+            if ((Rechte.Welche(exe, false).Count == 0 || RechteAendern(exe, null, false)) && (Rechte.Welche(exe, true).Count == 0 || RechteAendern(exe, null, true)))
+                liste.AdministratorMerken(exe, true, alle + "|" + eigene);
+        }
+
+        string RechteDazu(string exe, bool nutzer)
+        {
+            string frueher = liste.AdministratorWoerter(exe, nutzer);
+            List<string> woerter = string.IsNullOrEmpty(frueher) ? new List<string>() : new List<string>(frueher.Split(','));
+            woerter.AddRange(Rechte.Welche(exe, nutzer).FindAll(w => !Rechte.Drin(woerter, w)));
+            return string.Join(",", woerter.ToArray());
+        }
+
+        void RechteZurueck(string exe)
+        {
+            string alle = liste.AdministratorWoerter(exe), eigene = liste.AdministratorWoerter(exe, true);
+            if (liste.OhneAdministrator(exe) != null) liste.AdministratorMerken(exe, null);
+            if (alle == null || !File.Exists(exe)) return;
+            if (Rechte.Fehlende(exe, eigene, true).Count > 0) RechteAendern(exe, eigene, true);
+            if (Rechte.Fehlende(exe, alle, false).Count == 0) return;
+            if (Gog.Von(exe)) Programm.Melden(this, Sprache.T("coolboot stellt jetzt wieder her, was GOG bei diesem Spiel in Windows eingestellt hat. Dafür fragt Windows einmal nach.",
+                "coolboot now restores what GOG had set in Windows for this game. Windows will ask once for that."));
+            else Programm.Melden(this, Sprache.T("coolboot stellt jetzt zurück, dass Windows dieses Spiel als Administrator startet. Dafür fragt Windows einmal nach.",
+                "coolboot now sets this game back to run as administrator. Windows will ask once for that."));
+            RechteAendern(exe, alle, false);
+        }
+
+        bool RechteAendern(string exe, string zurueck, bool nutzer)
+        {
+            if (!nutzer && !Rechte.Direkt && !Programm.IstAdministrator())
+                return AlsAdministrator((zurueck == null ? Programm.RechteWeg : Programm.RechteZurueck) + " \"" + exe + "\"" + (zurueck == null ? "" : " \"" + zurueck + "\""), "",
+                    Sprache.T("Ohne deine Zustimmung bleibt die Einstellung, wie sie ist.", "Without your permission the setting stays as it is."));
+            try
+            {
+                if (zurueck == null) Rechte.Weg(exe, nutzer);
+                else Rechte.Zurueck(exe, zurueck, nutzer);
+                return true;
+            }
+            catch (Exception fehler) { Programm.Melden(this, Programm.Misslungen + fehler.Message); return false; }
+        }
+        bool wartet;
+
+        class Taub : IMessageFilter
+        {
+            public bool PreFilterMessage(ref Message m)
+            {
+                return (m.Msg >= 0x100 && m.Msg <= 0x109) || (m.Msg >= 0x200 && m.Msg <= 0x20E) || (m.Msg >= 0xA0 && m.Msg <= 0xAD);
+            }
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (wartet && e.CloseReason == CloseReason.UserClosing) e.Cancel = true;
+            base.OnFormClosing(e);
+        }
+
+        bool AlsAdministrator(string angabe, string text, string abgelehnt = null)
+        {
+            var taub = new Taub();
+            Application.AddMessageFilter(taub);
+            wartet = true;
+            Win32Exception nein = null;
             try
             {
                 using (Process helfer = Process.Start(new ProcessStartInfo(Application.ExecutablePath, angabe) { Verb = "runas", UseShellExecute = true }))
@@ -525,17 +658,17 @@ namespace DxwndAlternative
                 Melde(text);
                 return true;
             }
-            catch (Win32Exception)
-            {
-                Programm.Melden(this, Sprache.T("Für diesen Ordner braucht Windows deine Zustimmung. Ohne sie wurde nichts verändert.",
-                    "Windows needs your permission for this folder. Without it, nothing was changed."));
-                return false;
-            }
+            catch (Win32Exception fehler) { nein = fehler; }
             finally
             {
-                Enabled = true;
+                Application.RemoveMessageFilter(taub);
+                wartet = false;
                 Activate();
             }
+            if (nein != null)
+                Programm.Melden(this, abgelehnt ?? Sprache.T("Für diesen Ordner braucht Windows deine Zustimmung. Ohne sie wurde nichts verändert.",
+                    "Windows needs your permission for this folder. Without it, nothing was changed."));
+            return false;
         }
 
         void Auffrischen()
@@ -558,7 +691,7 @@ namespace DxwndAlternative
             }
 
             List<Fund> frei = gefunden.FindAll(f => !eintraege.Exists(e => Gehoert(e.Exe, f)));
-            int versteckt = frei.RemoveAll(f => ausgeblendet.Contains(f.Nummer));
+            int versteckt = frei.RemoveAll(f => ausgeblendet.Contains(f.Merkmal));
             foreach (Fund fund in frei)
             {
                 Kachel da = kacheln.Find(k => k.Fund != null && k.Spiel.Exe == Path.Combine(fund.Ordner, fund.Nummer));
@@ -570,6 +703,7 @@ namespace DxwndAlternative
                 neu.Add(da);
             }
             neu.Sort((a, b) => Spieleliste.Vergleichen(a.Titel, a.Spiel.Exe, b.Titel, b.Spiel.Exe));
+            Unterscheiden(neu);
             verstecktes.Text = string.Format(Sprache.T("Ausgeblendete zeigen ({0})", "Show hidden ({0})"), versteckt);
             verstecktes.Visible = versteckt > 0;
             kopf.Height = S(versteckt > 0 ? 40 : 16);
@@ -594,8 +728,8 @@ namespace DxwndAlternative
                 kachel.Ausgewaehlt = kachel.Spiel.Exe == ausgewaehlt;
                 kachel.Auffrischen();
                 if (kachel.Spiel.Exe != ausgewaehlt) continue;
-                if (kachel.Fund != null) seite.Zeigen(kachel.Fund);
-                else seite.Zeigen(kachel.Spiel);
+                if (kachel.Fund != null) seite.Zeigen(kachel.Fund, kachel.GanzerTitel);
+                else seite.Zeigen(kachel.Spiel, kachel.GanzerTitel);
             }
             seite.Visible = neu.Count > 0;
             FussAnpassen();
@@ -614,7 +748,7 @@ namespace DxwndAlternative
                 List<string> steam = Steamordner();
                 foreach (Kachel kachel in offen)
                 {
-                    Kachelbild bild = kachel.Fund != null ? Kachelbild.Laden(kachel.Fund, steam) : Kachelbild.Laden(kachel.Spiel.Exe, symbol);
+                    Kachelbild bild = kachel.Fund != null ? Kachelbild.Laden(kachel.Fund, steam) : Kachelbild.Laden(kachel.Spiel.Exe, symbol, steam);
                     if (bild == null) continue;
                     Kachel wohin = kachel;
                     try { BeginInvoke((Action)delegate { if (wohin.IsDisposed) bild.Dispose(); else wohin.Bild = bild; }); }

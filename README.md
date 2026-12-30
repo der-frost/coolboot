@@ -12,8 +12,8 @@ OBS-Aufnahme geht auch ohne Probleme.
 ## So geht's
 
 1. coolboot öffnen.
-2. Unterstützte Steam-Spiele werden automatisch geladen, einfach über das Plus aktivieren.
-3. Nicht-Steam-Spiele können auch auf das Fenster gezogen werden.
+2. Unterstützte Spiele von Steam, Heroic (Epic und GOG) und GOG Galaxy werden automatisch geladen, einfach über das Plus aktivieren.
+3. Andere Spiele können auch auf das Fenster gezogen werden.
 4. **Fenster** oder **Vollbild-Fenster** auswählen.
 5. Spielen.
 
@@ -36,57 +36,61 @@ Fensteraufnahme und Spielaufnahme sind die Quellen in OBS.
 ### A – D
 
 <table>
-<tr><th width="300" align="left">Spiel</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Fensteraufnahme</th><th width="120">Spielaufnahme</th></tr>
-<tr><td>Black Mirror 1</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Black Mirror 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Black Mirror 3</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Condemned: Criminal Origins</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Dark Messiah of Might and Magic<br><sub>wenn es ruckelt, „Ruckelt? 60 FPS“ einschalten</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Dark Sector</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><th width="300" align="left">Spiel</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Fensteraufnahme</th><th width="100">Spielaufnahme</th></tr>
+<tr><td>Black Mirror 1</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Black Mirror 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Black Mirror 3</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Condemned: Criminal Origins</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Dark Messiah of Might and Magic<br><sub>wenn es ruckelt, „Ruckelt? 60 FPS“ einschalten</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Dark Sector</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
 ### F – H
 
 <table>
-<tr><th width="300" align="left">Spiel</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Fensteraufnahme</th><th width="120">Spielaufnahme</th></tr>
-<tr><td>F.E.A.R.<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>F.E.A.R. Extraction Point<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>F.E.A.R. Perseus Mandate<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Fallout<br><sub>DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman 2: Silent Assassin</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Absolution</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Blood Money</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Codename 47</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Contracts</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><th width="300" align="left">Spiel</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Fensteraufnahme</th><th width="100">Spielaufnahme</th></tr>
+<tr><td>F.E.A.R.<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>F.E.A.R. Extraction Point<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>F.E.A.R. Perseus Mandate<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Fallout<br><sub>DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Fallout 2</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td><td align="center">❔</td></tr>
+<tr><td>Hitman 2: Silent Assassin</td><td align="center">✅</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Absolution</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Blood Money</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Codename 47</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Contracts</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
 ### L – M
 
 <table>
-<tr><th width="300" align="left">Spiel</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Fensteraufnahme</th><th width="120">Spielaufnahme</th></tr>
-<tr><td>LEGO The Hobbit</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>LEGO The Lord of the Rings</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Mafia</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Metro 2033<br><sub>Original, DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Metro 2033<br><sub>Original, DirectX 10</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Metro 2033<br><sub>Original, DirectX 11</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><th width="300" align="left">Spiel</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Fensteraufnahme</th><th width="100">Spielaufnahme</th></tr>
+<tr><td>LEGO Batman: The Videogame</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td><td align="center">❔</td></tr>
+<tr><td>LEGO The Hobbit</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>LEGO The Lord of the Rings</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Mafia</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Metro 2033<br><sub>Original, DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Metro 2033<br><sub>Original, DirectX 10</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Metro 2033<br><sub>Original, DirectX 11</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
 ### R – Z
 
 <table>
-<tr><th width="300" align="left">Spiel</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Fensteraufnahme</th><th width="120">Spielaufnahme</th></tr>
-<tr><td>Risen<br><sub>"default public version"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Risen<br><sub>beta "publicbeta"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Risen<br><sub>beta "original"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Risen 2: Dark Waters<br><sub>wenn das Steuerkreuz in Menüs Zeilen überspringt, „Controller-Fix“ einschalten</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Risen 3: Titan Lords</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Syberia</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Syberia 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Warhammer 40,000: Space Marine</td><td align="center">✅</td><td align="center">❔</td><td align="center">❌</td><td align="center">✅</td></tr>
+<tr><th width="300" align="left">Spiel</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Fensteraufnahme</th><th width="100">Spielaufnahme</th></tr>
+<tr><td>Risen<br><sub>"default public version"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Risen<br><sub>beta "publicbeta"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Risen<br><sub>beta "original"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Risen 2: Dark Waters<br><sub>wenn das Steuerkreuz in Menüs Zeilen überspringt, „Controller-Fix“ einschalten</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Risen 3: Titan Lords</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Syberia</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Syberia 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Warhammer 40,000: Space Marine</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">❌</td><td align="center">✅</td></tr>
 </table>
 
 Deins fehlt? [Hier wünschen](https://github.com/der-frost/coolboot/issues/new)
+
+Was coolboot bei welchem Spiel behebt: [FIXES.md](FIXES.md)
 
 ## Hinweise
 
@@ -129,8 +133,8 @@ OBS capture works without issues, too.
 ## How to use it
 
 1. Open coolboot.
-2. Supported Steam games are loaded automatically, just activate them with the plus.
-3. Non-Steam games can also be dragged onto the window.
+2. Supported games from Steam, Heroic (Epic and GOG) and GOG Galaxy are loaded automatically, just activate them with the plus.
+3. Other games can also be dragged onto the window.
 4. Choose **Window** or **Borderless**.
 5. Play.
 
@@ -153,57 +157,61 @@ Window Capture and Game Capture are the sources in OBS.
 ### A – D
 
 <table>
-<tr><th width="300" align="left">Game</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Window Capture</th><th width="120">Game Capture</th></tr>
-<tr><td>Black Mirror 1</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Black Mirror 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Black Mirror 3</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Condemned: Criminal Origins</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Dark Messiah of Might and Magic<br><sub>if it stutters, turn on "Stutters? 60 fps"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Dark Sector</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><th width="300" align="left">Game</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Window Capture</th><th width="100">Game Capture</th></tr>
+<tr><td>Black Mirror 1</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Black Mirror 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Black Mirror 3</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Condemned: Criminal Origins</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Dark Messiah of Might and Magic<br><sub>if it stutters, turn on "Stutters? 60 fps"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Dark Sector</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
 ### F – H
 
 <table>
-<tr><th width="300" align="left">Game</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Window Capture</th><th width="120">Game Capture</th></tr>
-<tr><td>F.E.A.R.<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>F.E.A.R. Extraction Point<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>F.E.A.R. Perseus Mandate<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Fallout<br><sub>DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman 2: Silent Assassin</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Absolution</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Blood Money</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Codename 47</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Hitman: Contracts</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><th width="300" align="left">Game</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Window Capture</th><th width="100">Game Capture</th></tr>
+<tr><td>F.E.A.R.<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>F.E.A.R. Extraction Point<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>F.E.A.R. Perseus Mandate<br><sub>uncut</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Fallout<br><sub>DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Fallout 2</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td><td align="center">❔</td></tr>
+<tr><td>Hitman 2: Silent Assassin</td><td align="center">✅</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Absolution</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Blood Money</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Codename 47</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Hitman: Contracts</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
 ### L – M
 
 <table>
-<tr><th width="300" align="left">Game</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Window Capture</th><th width="120">Game Capture</th></tr>
-<tr><td>LEGO The Hobbit</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>LEGO The Lord of the Rings</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Mafia</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Metro 2033<br><sub>original, DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Metro 2033<br><sub>original, DirectX 10</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Metro 2033<br><sub>original, DirectX 11</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><th width="300" align="left">Game</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Window Capture</th><th width="100">Game Capture</th></tr>
+<tr><td>LEGO Batman: The Videogame</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td><td align="center">❔</td></tr>
+<tr><td>LEGO The Hobbit</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>LEGO The Lord of the Rings</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Mafia</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Metro 2033<br><sub>original, DirectX 9</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Metro 2033<br><sub>original, DirectX 10</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Metro 2033<br><sub>original, DirectX 11</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
 ### R – Z
 
 <table>
-<tr><th width="300" align="left">Game</th><th width="120">Steam</th><th width="120">GOG</th><th width="120">Window Capture</th><th width="120">Game Capture</th></tr>
-<tr><td>Risen<br><sub>"default public version"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Risen<br><sub>beta "publicbeta"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Risen<br><sub>beta "original"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Risen 2: Dark Waters<br><sub>if the D-pad skips lines in menus, turn on "Controller fix"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Risen 3: Titan Lords</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
-<tr><td>Syberia</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Syberia 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Warhammer 40,000: Space Marine</td><td align="center">✅</td><td align="center">❔</td><td align="center">❌</td><td align="center">✅</td></tr>
+<tr><th width="300" align="left">Game</th><th width="100">Steam</th><th width="100">GOG</th><th width="100">Epic</th><th width="100">Window Capture</th><th width="100">Game Capture</th></tr>
+<tr><td>Risen<br><sub>"default public version"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Risen<br><sub>beta "publicbeta"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Risen<br><sub>beta "original"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Risen 2: Dark Waters<br><sub>if the D-pad skips lines in menus, turn on "Controller fix"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Risen 3: Titan Lords</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td>Syberia</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Syberia 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Warhammer 40,000: Space Marine</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">❌</td><td align="center">✅</td></tr>
 </table>
 
 Yours is missing? [Request it here](https://github.com/der-frost/coolboot/issues/new)
+
+What coolboot fixes in each game: [FIXES.md](FIXES.md#english)
 
 ## Notes
 

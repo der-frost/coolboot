@@ -280,7 +280,7 @@ static HRESULT WINAPI neu_CoSetProxyBlanket(void *objekt, DWORD a, DWORD b, WCHA
     return objekt == &suche_dienst ? S_OK : CO_RECHTE(objekt, a, b, c, d, e, f, g);
 }
 
-#ifdef SPIEL_LEGO
+#if defined(SPIEL_LEGO) || defined(SPIEL_LEGOBATMAN)
 static void suche_umbiegen(void)
 {
     if (!GetModuleHandleA("ole32.dll") || !spiel_ist_in(spiele_mit_langer_suche, ANZAHL(spiele_mit_langer_suche))) return;

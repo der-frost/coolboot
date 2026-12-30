@@ -166,24 +166,19 @@ namespace DxwndAlternative
             return modul == null || modul.Name == "" ? null : modul.Name;
         }
 
-        static readonly string[] OhneModul = { "55150" };
-
         public static readonly bool Alle = false;
 
         public static bool Erlaubt(string exe)
         {
-            string ordner = Path.GetDirectoryName(exe);
-            Modul modul = Zu(ordner);
-            return Alle || (modul != null ? !modul.Ungetestet : File.Exists(Path.Combine(ordner, "SpaceMarine.exe")));
+            Modul modul = Zu(Path.GetDirectoryName(exe));
+            return Alle || (modul != null && !modul.Ungetestet);
         }
 
         public static List<string> Nummern
         {
             get
             {
-                List<string> alle = Eingebaute.FindAll(m => Alle || !m.Ungetestet).ConvertAll(m => m.Steam);
-                alle.AddRange(OhneModul);
-                return alle;
+                return Eingebaute.FindAll(m => Alle || !m.Ungetestet).ConvertAll(m => m.Steam);
             }
         }
 

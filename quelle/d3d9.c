@@ -27,7 +27,7 @@ static volatile char anzeigen_text[] = "DXWND_ALTERNATIVE_ANZEIGEN=N";
 
 #endif
 
-#ifdef SPIEL_FEAR
+#if defined(SPIEL_FEAR) || defined(SPIEL_FALLOUT2)
 static volatile char anzeigen_text[] = "DXWND_ALTERNATIVE_ANZEIGEN=N";
 #define GROESSER (anzeigen_text[sizeof(anzeigen_text) - 2] == 'J')
 #endif
@@ -42,9 +42,14 @@ static volatile char intro_text[] = "DXWND_ALTERNATIVE_INTRO=N";
 static volatile char vorher_text[] = "DXWND_ALTERNATIVE_VORHER=00000x00000";
 #endif
 
-#if defined(SPIEL_ABSOLUTION) || defined(SPIEL_CODENAME)
+#if defined(SPIEL_ABSOLUTION) || defined(SPIEL_CODENAME) || defined(SPIEL_FALLOUT2) || defined(SPIEL_LEGOBATMAN)
 static volatile char intro_text[] = "DXWND_ALTERNATIVE_INTRO=N";
 #define INTRO_WEG (intro_text[sizeof(intro_text) - 2] == 'J')
+#endif
+
+#ifdef SPIEL_LEGOBATMAN
+static volatile char grenze_text[] = "DXWND_ALTERNATIVE_GRENZE=N";
+#define GRENZE (grenze_text[sizeof(grenze_text) - 2] == 'J')
 #endif
 
 #ifdef SPIEL_MAFIA
@@ -307,6 +312,9 @@ static BOOL maus_meldung(UINT meldung);
 #ifdef SPIEL_FALLOUT
 #include "fallout.h"
 #include "fallout_maus.h"
+#endif
+#ifdef SPIEL_FALLOUT2
+#include "fallout2.h"
 #endif
 #ifdef MIT_HITMAN
 static BOOL contracts_zeiger(void);
@@ -918,6 +926,10 @@ static void fear_geraete(void *di);
 #include "bildform.h"
 #include "suche.h"
 #endif
+#ifdef SPIEL_LEGOBATMAN
+#include "suche.h"
+#include "legobatman.h"
+#endif
 #ifdef SPIEL_RISEN1
 #include "risen1.h"
 #ifndef _WIN64
@@ -971,6 +983,9 @@ static void fear_geraete(void *di);
 #endif
 #ifdef SPIEL_MAFIA
 #include "mafia.h"
+#endif
+#ifdef MIT_FILTER
+#include "filter.h"
 #endif
 #ifdef SPIEL_BLOODMONEY
 #include "blood_money.h"
@@ -1071,6 +1086,9 @@ static const struct { int stelle; void *neu; int wann; } geraet_ersatz[] = {
     { DEV_EndStateBlock, neu_EndStateBlock, IMMER },
     { DEV_PresentEx, neu_PresentEx, NUR_EX },
     { DEV_ResetEx, neu_ResetEx, NUR_EX },
+#ifdef MIT_FILTER
+    { DEV_SetzenSampler, fi_SetSamplerState, IMMER },
+#endif
 #ifdef SPIEL_FEAR
     { DEV_DrawIndexedPrimitive, fk_DrawIndexedPrimitive, NUR_FEAR_GROESSER },
 #endif
@@ -1157,6 +1175,9 @@ static HRESULT state_block(void *dev, void **block, BOOL ende)
     for (i = 0; i < ANZAHL(geraet_ersatz); i++)
         if (geraet_gilt(i, ex) && METHODE(dev, geraet_ersatz[i].stelle) != vorher[i])
             methode_tauschen(dev, geraet_ersatz[i].stelle, geraet_ersatz[i].neu, TRUE);
+#ifdef MIT_FILTER
+    if (SUCCEEDED(hr)) fi.aufzeichnen = !ende;
+#endif
     return hr;
 }
 
@@ -1216,6 +1237,9 @@ static HRESULT geraet_anlegen(void *d3d, UINT adapter, DWORD art, HWND fokus, DW
         if (FAILED(hr) && !vorher) vollbild_aus();
     }
     if (SUCCEEDED(hr) && dev && *dev) geraet_umbiegen(*dev);
+#ifdef MIT_FILTER
+    if (SUCCEEDED(hr) && dev && *dev) fi_geraet(*dev);
+#endif
     if (SUCCEEDED(hr) && dev && *dev) {
         contracts_geraet(*dev);
         anzeigen_geraet(*dev);
@@ -1242,6 +1266,9 @@ static HRESULT zuruecksetzen(void *dev, PP *pp, void *modus, BOOL ex)
     HRESULT hr;
 #ifdef SPIEL_BLOODMONEY
     void *textur = METHODE(dev, DEV_SetTexture);
+#endif
+#ifdef MIT_FILTER
+    void *sampler = METHODE(dev, DEV_SetzenSampler);
 #endif
 
     if (pp) wunsch = *pp;
@@ -1283,6 +1310,10 @@ static HRESULT zuruecksetzen(void *dev, PP *pp, void *modus, BOOL ex)
 
 #ifdef SPIEL_BLOODMONEY
     if (ist_blood_money() && METHODE(dev, DEV_SetTexture) != textur) methode_tauschen(dev, DEV_SetTexture, blood_SetTexture, TRUE);
+#endif
+#ifdef MIT_FILTER
+    if (METHODE(dev, DEV_SetzenSampler) != sampler) methode_tauschen(dev, DEV_SetzenSampler, fi_SetSamplerState, TRUE);
+    if (SUCCEEDED(hr)) fi_geraet(dev);
 #endif
     if (SUCCEEDED(hr)) {
         contracts_geraet(dev);
@@ -1388,6 +1419,9 @@ static HRESULT WINAPI neu_Present(void *dev, const RECT *von, const RECT *nach, 
 {
     HRESULT hr;
     bild_vorbereiten();
+#ifdef SPIEL_FALLOUT2
+    if (f2_bild_weglassen()) return S_OK;
+#endif
     nur_ganzes_bild(&von, &nach, &teil);
     einblendung(TRUE);
     hr = ((Present_t)original(dev, DEV_Present))(dev, von, nach, ziel_umrechnen(ziel), teil);
@@ -1498,6 +1532,7 @@ static void spiel_anpassen(void)
     abs_beim_laden();
     fear_umbiegen();
     fear2_umbiegen();
+    batman_logo_weg();
 }
 
 #ifdef SPIEL_RISEN3
@@ -1589,6 +1624,9 @@ BOOL WINAPI DllMain(HINSTANCE dll, DWORD grund, LPVOID reserviert)
         mafia_beim_laden();
         hitman2_einbauen();
     }
+#ifdef SPIEL_FALLOUT2
+    if (grund == DLL_PROCESS_DETACH) f2_aufraeumen();
+#endif
 #ifdef SPIEL_CODENAME
     if (grund == DLL_PROCESS_DETACH) cn_aufraeumen();
 #elif defined(SPIEL_FEAR)

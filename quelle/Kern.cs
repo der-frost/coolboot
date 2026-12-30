@@ -162,7 +162,17 @@ namespace DxwndAlternative
                 unsere.AddRange(Kern.Dlls);
                 return;
             }
+            if (!bit64 && Fallout2.Gilt(Path.GetDirectoryName(exe)))
+            {
+                unsere.Add("d3d9.dll");
+                return;
+            }
             if (!bit64 && Direct3D8.Gilt(Path.GetDirectoryName(exe)))
+            {
+                unsere.Add("d3d9.dll");
+                return;
+            }
+            if (!bit64 && File.Exists(Path.Combine(Path.GetDirectoryName(exe), "LEGOBatman.exe")))
             {
                 unsere.Add("d3d9.dll");
                 return;
@@ -352,6 +362,25 @@ namespace DxwndAlternative
         }
     }
 
+    static class Fallout2
+    {
+        const string Patch = "f2_res.dll", Sfall = "sfall.dat", MitPatch = "fallout2HR.exe";
+
+        public static bool Gilt(string ordner)
+        {
+            return File.Exists(Path.Combine(ordner, Patch)) || File.Exists(Path.Combine(ordner, Sfall));
+        }
+
+        public static string EchteExe(string exe)
+        {
+            string ordner = Path.GetDirectoryName(exe), name = Path.GetFileName(exe).ToLowerInvariant();
+            if (string.IsNullOrEmpty(ordner) || (name != "fallout2.exe" && name != "f2_res_config.exe") || !File.Exists(Path.Combine(ordner, Patch))
+                || File.Exists(Path.Combine(ordner, Sfall))) return exe;
+            string mit = Path.Combine(ordner, MitPatch);
+            return File.Exists(mit) ? mit : exe;
+        }
+    }
+
     static class DarkMessiah
     {
         public static string Exe(string ordner)
@@ -366,8 +395,9 @@ namespace DxwndAlternative
         static readonly string[,] Bit32 =
         {
             { "DS.exe", "darksector" }, { "LEGOLOTR.exe", "lego" }, { "LEGOHobbit.exe", "lego" }, { "Risen.exe", "risen1" }, { "risen2.exe", "risen2" },
-            { "Metro2033.exe", "metro" }, { "f1_res.dll", "fallout" }, { "HitmanContracts.exe", "contracts" }, { "hitman2.exe", "hitman2" },
-            { "HitmanBloodMoney.exe", "bloodmoney" }, { "FEAR.exe", "fear" }, { "FEARXP.exe", "fear" }, { "FEARXP2.exe", "fear" }, { "FEAR2.exe", "fear2" }
+            { "Metro2033.exe", "metro" }, { "f1_res.dll", "fallout" }, { "f2_res.dll", "fallout2" }, { "sfall.dat", "fallout2" }, { "HitmanContracts.exe", "contracts" }, { "hitman2.exe", "hitman2" },
+            { "HitmanBloodMoney.exe", "bloodmoney" }, { "FEAR.exe", "fear" }, { "FEARXP.exe", "fear" }, { "FEARXP2.exe", "fear" }, { "FEAR2.exe", "fear2" },
+            { "SpaceMarine.exe", "spacemarine" }, { "LEGOBatman.exe", "legobatman" }
         };
         static readonly string[,] Bit64 = { { "Risen.exe", "risen1" }, { "Risen3.exe", "risen3" } };
 
@@ -671,26 +701,31 @@ namespace DxwndAlternative
     static class Vorspann
     {
         public const string Schalter = "INTRO";
-        const string Menue = "mainmenu.gms";
         static readonly Encoding Bytes = Encoding.GetEncoding(28591);
-        static readonly Regex Zeile = new Regex(@"(?<=^[ \t]*DefaultScene[ \t]*=[ \t]*)[^ \t\r\n]+(?=[ \t]*\r?$)", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+
+        static Match Zeile(string[] spiel, string inhalt)
+        {
+            return Regex.Match(inhalt, @"(?<=^[ \t]*" + spiel[2] + @"[ \t]*=[ \t]*)[^ \t\r\n]+(?=[ \t]*\r?$)", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+        }
 
         static readonly string[][] Spiele =
         {
-            new[] { "hitman2.exe", "Hitman2.ini", "AllLevels/Logos.gms" },
-            new[] { "HitmanContracts.exe", "HitmanContracts.ini", @"AllLevels\Logos.gms" },
+            new[] { "hitman2.exe", "Hitman2.ini", "DefaultScene", "AllLevels/Logos.gms", "mainmenu.gms" },
+            new[] { "HitmanContracts.exe", "HitmanContracts.ini", "DefaultScene", @"AllLevels\Logos.gms", "mainmenu.gms" },
+            new[] { "f2_res.dll", "ddraw.ini", "SkipOpeningMovies", "0", "1" },
+            new[] { "sfall.dat", "ddraw.ini", "SkipOpeningMovies", "0", "1" },
         };
 
         public static bool MachtDll(string ordner)
         {
-            return File.Exists(Path.Combine(ordner, "HitmanBloodMoney.exe")) || Direct3D11.Gilt(ordner) || Direct3D7.IstCodename(ordner);
+            return File.Exists(Path.Combine(ordner, "HitmanBloodMoney.exe")) || Direct3D11.Gilt(ordner) || Direct3D7.IstCodename(ordner) || File.Exists(Path.Combine(ordner, "LEGOBatman.exe"));
         }
 
         public static bool Weg(string ordner)
         {
             if (Startfilme.Gilt(ordner)) return Startfilme.Weg(ordner);
             string[] spiel = Zu(ordner);
-            return spiel != null && Gleich(Zeile.Match(Lesen(Path.Combine(ordner, spiel[1]))).Value, Menue);
+            return spiel != null && Gleich(Zeile(spiel, Lesen(Path.Combine(ordner, spiel[1]))).Value, spiel[4]);
         }
 
         public static bool Stellen(Schritte schritte, string ordner, bool weg)
@@ -699,9 +734,9 @@ namespace DxwndAlternative
             string[] spiel = Zu(ordner);
             if (spiel == null) return false;
             string pfad = Path.Combine(ordner, spiel[1]), inhalt = Lesen(pfad);
-            Match da = Zeile.Match(inhalt);
-            if (!da.Success || !Gleich(da.Value, weg ? spiel[2] : Menue)) return false;
-            schritte.Ersetzen(pfad, Bytes.GetBytes(inhalt.Substring(0, da.Index) + (weg ? Menue : spiel[2]) + inhalt.Substring(da.Index + da.Length)));
+            Match da = Zeile(spiel, inhalt);
+            if (!da.Success || !Gleich(da.Value, weg ? spiel[3] : spiel[4])) return false;
+            schritte.Ersetzen(pfad, Bytes.GetBytes(inhalt.Substring(0, da.Index) + (weg ? spiel[4] : spiel[3]) + inhalt.Substring(da.Index + da.Length)));
             return true;
         }
 
@@ -1019,8 +1054,15 @@ namespace DxwndAlternative
             if (MehrSpeicher.Noetig(ordner) && MehrSpeicher.Laeuft(ordner)) return new Ergebnis(Ausgang.Abgelehnt, LaeuftNoch);
 
             string hinweis = "";
-            List<string> angeschaltet = neben ? new List<string>() : Angeschaltete(ordner);
-            if (neben) schalter = null;
+            bool ohneSchalter = neben && !EchoPatch.SchalterBleiben(ordner);
+            List<string> angeschaltet = ohneSchalter ? new List<string>() : Angeschaltete(ordner);
+            if (ohneSchalter) schalter = null;
+            else if (neben && ModusVon(ordner) == Modus.Ohne)
+            {
+                string zweiter = EchoPatch.Schalter(ordner), bisher = Path.Combine(ordner, name);
+                if (EchoPatch.IntroVorher(bisher) && !angeschaltet.Contains(Vorspann.Schalter)) angeschaltet.Add(Vorspann.Schalter);
+                if (EchoPatch.UiVorher(bisher) && !angeschaltet.Contains(zweiter)) angeschaltet.Add(zweiter);
+            }
             string breit = Breitbild.Eingestellt(ordner);
             if (schalter != null) angeschaltet.Remove(schalter);
             if (schalter != null && an) angeschaltet.Add(schalter);
@@ -1060,10 +1102,14 @@ namespace DxwndAlternative
             return Entfernen(ordner, Eingerichtete(ordner), out hinweis);
         }
 
-        public static Ergebnis PatchEinbauen(string ordner, byte[] zip, string fassung)
+        public static Ergebnis PatchEinbauen(string ordner, byte[] zip, string fassung) { return PatchEinbauen(ordner, zip, fassung, null); }
+
+        public static Ergebnis PatchEinbauen(string ordner, byte[] zip, Patchfassung neu) { return PatchEinbauen(ordner, zip, neu.Name, neu.Dazu == null ? null : neu.Dazu.Inhalt); }
+
+        public static Ergebnis PatchEinbauen(string ordner, byte[] zip, string fassung, byte[] sprachen)
         {
             bool erneuert = EchoPatch.Neben(ordner);
-            Ergebnis ergebnis = EchoPatch.Einbauen(ordner, zip, fassung);
+            Ergebnis ergebnis = EchoPatch.Einbauen(ordner, zip, fassung, sprachen);
             if (ergebnis.Ausgang != Ausgang.Eingerichtet || erneuert) return ergebnis;
             foreach (string teil in EchoPatch.Ordner(EchoPatch.Haupt(ordner)))
             {
@@ -1098,7 +1144,7 @@ namespace DxwndAlternative
             return treffer.Groups[1].Value == "false" ? Modus.Fenster : Modus.Vollbild;
         }
 
-        public static readonly string[] Schalternamen = { "BREMSE", "BREITBILD", "ANZEIGEN", "CONTROLLER", "KANTEN", "SICHTWEITE", Vorspann.Schalter };
+        public static readonly string[] Schalternamen = { "BREMSE", "BREITBILD", "ANZEIGEN", "CONTROLLER", "KANTEN", "SICHTWEITE", "GRENZE", Vorspann.Schalter };
 
         public static bool An(string ordner, string schalter)
         {
@@ -1111,6 +1157,7 @@ namespace DxwndAlternative
             if (!Vorspann.MachtDll(ordner)) liste.Remove(Vorspann.Schalter);
             if (Vorspann.Weg(ordner)) liste.Add(Vorspann.Schalter);
             if (KantenAbWerk(ordner)) liste.Add("KANTEN");
+            if (GrenzeAbWerk(ordner)) liste.Add("GRENZE");
             if (!Breitbild.Gilt(ordner)) return liste;
             liste.RemoveAll(s => s == Breitbild.Schalter || s.StartsWith(Breitbild.Vorher, StringComparison.Ordinal));
             if (Breitbild.Eingestellt(ordner) != null) liste.Add(Breitbild.Schalter);
@@ -1120,9 +1167,21 @@ namespace DxwndAlternative
         static bool KantenAbWerk(string ordner)
         {
             if (!Direct3D8.IstSyberia2(ordner) && (!Direct3D7.Gilt(ordner) || Direct3D7.IstCodename(ordner))) return false;
-            string dll = MitSchaltern(ordner);
-            return dll == null || !Encoding.GetEncoding(28591).GetString(File.ReadAllBytes(dll)).Contains(Vorsatz + "KANTEN=");
+            return NochNichtGewaehlt(ordner, "KANTEN");
         }
+
+        static bool GrenzeAbWerk(string ordner)
+        {
+            return File.Exists(Path.Combine(ordner, "LEGOBatman.exe")) && NochNichtGewaehlt(ordner, "GRENZE");
+        }
+
+        static bool NochNichtGewaehlt(string ordner, string schalter)
+        {
+            string dll = MitSchaltern(ordner);
+            return dll == null || !Encoding.GetEncoding(28591).GetString(File.ReadAllBytes(dll)).Contains(Vorsatz + schalter + "=");
+        }
+
+        internal static bool IntroVonUns(string ordner) { return InDerDll(ordner).Contains(Vorspann.Schalter); }
 
         static List<string> InDerDll(string ordner)
         {
@@ -1412,7 +1471,7 @@ namespace DxwndAlternative
     class Schritte : IDisposable
     {
         readonly Stack<KeyValuePair<string, string>> umbenannt = new Stack<KeyValuePair<string, string>>();
-        readonly List<string> temporaer = new List<string>();
+        readonly List<string> temporaer = new List<string>(), angelegt = new List<string>();
         bool fertig;
 
         static string TempName(string pfad)
@@ -1430,13 +1489,25 @@ namespace DxwndAlternative
 
         public void Umbenennen(string von, string nach)
         {
-            File.Move(von, nach);
+            Verschieben(von, nach);
             umbenannt.Push(new KeyValuePair<string, string>(von, nach));
         }
 
-        public void Weglegen(string pfad)
+        static void Verschieben(string von, string nach)
         {
-            string name = TempName(pfad);
+            if (Directory.Exists(von)) Directory.Move(von, nach);
+            else File.Move(von, nach);
+        }
+
+        public void OrdnerAnlegen(string pfad)
+        {
+            Directory.CreateDirectory(pfad);
+            angelegt.Add(pfad);
+        }
+
+        public void Weglegen(string pfad, string platz = null)
+        {
+            string name = TempName(platz ?? pfad);
             Umbenennen(pfad, name);
             temporaer.Add(name);
         }
@@ -1458,11 +1529,15 @@ namespace DxwndAlternative
         public void Dispose()
         {
             if (!fertig)
+            {
                 while (umbenannt.Count > 0)
                 {
                     KeyValuePair<string, string> schritt = umbenannt.Pop();
-                    File.Move(schritt.Value, schritt.Key);
+                    Verschieben(schritt.Value, schritt.Key);
                 }
+                foreach (string ordner in angelegt)
+                    if (Directory.Exists(ordner)) Directory.Delete(ordner, true);
+            }
 
             foreach (string name in temporaer)
             {

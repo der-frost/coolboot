@@ -1,0 +1,6 @@
+format=1
+fassung=1
+name=LEGO Batman 3: Beyond Gotham
+steam=313690
+exe=LEGOBatman3.exe
+ungetestet=1

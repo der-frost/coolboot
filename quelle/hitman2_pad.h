@@ -291,6 +291,7 @@ static DWORD __attribute__((fastcall)) h2_figur(BYTE *figur, DWORD leer)
 
 static void maus_halten_hitman2(void)
 {
+    h2_klick_holt();
     if (h2.figur_da) im_bild_halten(!pad_an && h2.gespielt_um && GetTickCount() - h2.gespielt_um + 1 < 500);
 }
 

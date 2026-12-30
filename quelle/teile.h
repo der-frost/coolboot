@@ -16,11 +16,14 @@
 #if defined(MIT_HITMAN) || defined(SPIEL_RISEN1) || defined(SPIEL_RISEN3) || defined(SPIEL_METRO) || defined(SPIEL_ABSOLUTION) || defined(SPIEL_CODENAME) || defined(SPIEL_FEAR) || defined(SPIEL_FEAR2) || defined(SPIEL_MAFIA)
 #define MIT_FESTHALTEN
 #endif
-#if defined(MIT_ANZEIGEN) || defined(SPIEL_DARKSECTOR) || defined(SPIEL_LEGO) || defined(SPIEL_ABSOLUTION) || defined(SPIEL_MAFIA)
+#if defined(MIT_ANZEIGEN) || defined(SPIEL_DARKSECTOR) || defined(SPIEL_LEGO) || defined(SPIEL_LEGOBATMAN) || defined(SPIEL_ABSOLUTION) || defined(SPIEL_MAFIA)
 #define MIT_EXE
 #endif
 #if defined(SPIEL_METRO) || defined(SPIEL_ABSOLUTION)
 #define MIT_LEISTE
+#endif
+#if defined(SPIEL_MAFIA) || defined(SPIEL_DARKSECTOR) || defined(SPIEL_SPACEMARINE) || defined(SPIEL_CONTRACTS)
+#define MIT_FILTER
 #endif
 
 #ifndef SPIEL_DARKSECTOR
@@ -28,10 +31,16 @@
 #define breitbild_richten()
 #endif
 
-#ifndef SPIEL_LEGO
+#if !defined(SPIEL_LEGO) && !defined(SPIEL_LEGOBATMAN)
 #define spiel_ohne_maus() FALSE
 #define suche_umbiegen()
+#endif
+#ifndef SPIEL_LEGO
 #define bildform_voreinstellen(b, h)
+#endif
+
+#ifndef SPIEL_LEGOBATMAN
+#define batman_logo_weg()
 #endif
 
 #ifndef SPIEL_RISEN1
@@ -74,7 +83,10 @@
 #define abs_beim_laden()
 #endif
 
-#ifndef SPIEL_FALLOUT
+#if defined(SPIEL_FALLOUT) || defined(SPIEL_FALLOUT2)
+#define MIT_FALLOUT
+#endif
+#ifndef MIT_FALLOUT
 #define aufloesungspatch() FALSE
 #define patch_maus_umbiegen()
 #ifndef MIT_SYBERIA
@@ -156,7 +168,7 @@
 #define loslassen(flaeche)
 #endif
 
-#if !defined(MIT_GLACIER) && !defined(SPIEL_CODENAME) && !defined(MIT_SYBERIA) && !defined(SPIEL_FEAR)
+#if !defined(MIT_GLACIER) && !defined(SPIEL_CODENAME) && !defined(MIT_SYBERIA) && !defined(SPIEL_FEAR) && !defined(SPIEL_LEGOBATMAN)
 #define spiel_hoechstens_60() FALSE
 #endif
 
