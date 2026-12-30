@@ -12,7 +12,7 @@ OBS-Aufnahme geht auch ohne Probleme.
 ## So geht's
 
 1. coolboot öffnen.
-2. Unterstützte Spiele von Steam, Heroic (Epic und GOG) und GOG Galaxy werden automatisch geladen, einfach über das Plus aktivieren.
+2. Unterstützte Spiele von Steam, GOG und Heroic (auch Epic) werden automatisch gefunden, einfach über das Plus aktivieren.
 3. Andere Spiele können auch auf das Fenster gezogen werden.
 4. **Fenster** oder **Vollbild-Fenster** auswählen.
 5. Spielen.
@@ -133,7 +133,7 @@ OBS capture works without issues, too.
 ## How to use it
 
 1. Open coolboot.
-2. Supported games from Steam, Heroic (Epic and GOG) and GOG Galaxy are loaded automatically, just activate them with the plus.
+2. Supported games from Steam, GOG and Heroic (including Epic) are found automatically, just activate them with the plus.
 3. Other games can also be dragged onto the window.
 4. Choose **Window** or **Borderless**.
 5. Play.
