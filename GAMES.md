@@ -18,7 +18,7 @@ Window Capture and Game Capture are the sources in OBS.
 <tr><td>Black Mirror 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 <tr><td>Black Mirror 3</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 <tr><td>Condemned: Criminal Origins</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Dark Messiah of Might and Magic<br><sub>if it stutters, turn on "Stutters? 60 fps"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Dark Messiah of Might and Magic</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 <tr><td>Dark Sector</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 </table>
 
@@ -58,7 +58,7 @@ Window Capture and Game Capture are the sources in OBS.
 <tr><td>Risen<br><sub>"default public version"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
 <tr><td>Risen<br><sub>beta "publicbeta"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
 <tr><td>Risen<br><sub>beta "original"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
-<tr><td>Risen 2: Dark Waters<br><sub>if the D-pad skips lines in menus, turn on "Controller fix"</sub></td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
+<tr><td>Risen 2: Dark Waters</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 <tr><td>Risen 3: Titan Lords</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">✅</td></tr>
 <tr><td>Syberia</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
 <tr><td>Syberia 2</td><td align="center">✅</td><td align="center">❔</td><td align="center">❔</td><td align="center">✅</td><td align="center">❌</td></tr>
